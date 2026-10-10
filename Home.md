@@ -1,0 +1,1 @@
+Welcome to the MicroCS wiki! The pages are generated from the docs/ folder of the repository.
