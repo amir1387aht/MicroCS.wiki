@@ -15,6 +15,8 @@ Each guide starts from nothing and ends with your C# running on the board. Pick 
 After the first program:
 
 * [Hardware API](Hardware-API) — every C# peripheral class (`GPIO`, `I2C`, `SPI`, `UART`, `PWM`…).
+* [Peripheral settings](Guide-Peripheral-Settings) — pins, pulls, drive strength, filters, board options, step by step.
+* [DMA](Guide-DMA) — send display frames and read sensors in the background.
 * [MicroCS Studio](MicroCS-Studio) — the browser IDE: editor, files and REPL over USB.
 * [Examples](Examples) — blink, buttons, sensors, displays, data loggers.
 * [The C# subset](Language) — what MicroCS supports from C#.

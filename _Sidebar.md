@@ -14,9 +14,13 @@
 * [Guide STM32](Guide-STM32)
 * [Guide Arduino](Guide-Arduino)
 * [Guide Zephyr](Guide-Zephyr)
+* [Guide Peripheral Settings](Guide-Peripheral-Settings)
+* [Guide DMA](Guide-DMA)
 
 **Hardware**
 * [Hardware API](Hardware-API)
+* [Peripheral Configuration](Peripheral-Configuration)
+* [DMA](DMA)
 * [Device Drivers](Device-Drivers)
 * [U8g2 Displays](U8g2-Displays)
 * [Filesystem](Filesystem)
