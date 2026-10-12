@@ -29,6 +29,7 @@ C# for microcontrollers: a compact C# compiler and VM that runs on ESP32, Raspbe
 * [Peripheral Configuration](Peripheral-Configuration)
 * [DMA](DMA)
 * [Device Drivers](Device-Drivers)
+* [Wi Fi and Networking](Wi-Fi-and-Networking)
 * [U8g2 Displays](U8g2-Displays)
 * [Filesystem](Filesystem)
 * [Threads](Threads)
