@@ -103,7 +103,7 @@ QSPI API; use the flash API from C).
 | `CONFIG_MICROCS_YAFFS2` | n | YAFFS2 on `storage_partition` instead (`overlay-yaffs2.conf`) |
 | `CONFIG_MICROCS_RAMFS_SIZE` | 16 KB | RAM filesystem when there is no partition |
 | `CONFIG_MICROCS_CONSOLE_ECHO` | y | echo typed characters (raw terminals) |
-| `CONFIG_MICROCS_BLE` | n | C# `Ble` on the Zephyr Bluetooth host (`overlay-ble.conf`, [BLE.md](https://github.com/amir1387aht/MicroCS/blob/main/docs/BLE.md)) |
+| `CONFIG_MICROCS_BLE` | n | C# `Ble` on the Zephyr Bluetooth host (`overlay-ble.conf`, [BLE.md](Bluetooth-LE)) |
 
 ## Threads (optional)
 
@@ -117,3 +117,9 @@ west build -b <board> ports/zephyr/example -- -DEXTRA_CONF_FILE=overlay-threads.
 ```
 
 See [docs/THREADS.md](Threads).
+
+## Power management
+
+See [sleep, wake pins and shutdown](Power-Management) for the exact support matrix,
+`Hal.Has("Power.LightSleep")` / `Power.DeepSleep.Pin` checks, GPIO restrictions and
+Studio/recovery precautions. Unsupported modes throw; they do not fall back to delay.

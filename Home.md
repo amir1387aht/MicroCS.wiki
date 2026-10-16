@@ -26,6 +26,8 @@ C# for microcontrollers: a compact C# compiler and VM that runs on ESP32, Raspbe
 ## Hardware
 
 * [Hardware API](Hardware-API)
+* [Power Management](Power-Management)
+* [Bluetooth LE](Bluetooth-LE)
 * [Peripheral Configuration](Peripheral-Configuration)
 * [DMA](DMA)
 * [Device Drivers](Device-Drivers)

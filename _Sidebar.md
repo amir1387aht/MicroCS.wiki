@@ -19,6 +19,8 @@
 
 **Hardware**
 * [Hardware API](Hardware-API)
+* [Power Management](Power-Management)
+* [Bluetooth LE](Bluetooth-LE)
 * [Peripheral Configuration](Peripheral-Configuration)
 * [DMA](DMA)
 * [Device Drivers](Device-Drivers)

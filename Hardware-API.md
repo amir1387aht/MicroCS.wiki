@@ -7,7 +7,7 @@ do not write the table yourself — pick a port:
 | Port | Init call | Docs |
 |---|---|---|
 | STM32 (Cube HAL, every family) | `mcs_stm32_hal_init(&hal, &board)` | [ports/stm32](Port-STM32) |
-| ESP32 / S2 / S3 / C3 / C6 / H2 / P4 (ESP-IDF 5) | `mcs_esp32_hal_init(&hal, &pins)` | [ports/esp32](Port-ESP32) |
+| ESP32 family (ESP-IDF 5) | `mcs_esp32_hal_init(&hal, &pins)` | [ports/esp32](Port-ESP32) |
 | RP2040 / RP2350 (pico-sdk) | `mcs_rp2_hal_init(&hal, &pins)` | [ports/rp2](Port-RP2040-RP2350) |
 | Zephyr (devicetree) | `mcs_zephyr_hal_init(&hal, NULL)` | [ports/zephyr](Port-Zephyr) |
 | Arduino (any 32-bit core) | `mcs_arduino_hal_init(&hal, &cfg)` | [ports/arduino](Port-Arduino) |
@@ -15,6 +15,13 @@ do not write the table yourself — pick a port:
 | Your own | fill `mcs_hal_t` | [below](#writing-a-board-table) |
 
 Then `mcs_hal_open_lib(vm, &hal)` (library use) or `cfg.hal = &hal` (`mcs_runtime`).
+
+## Power management
+
+[Power management](Power-Management) covers `Power.Sleep`, wake-pin selection, light/deep sleep
+and true shutdown, with per-mode/per-source capabilities and a port support matrix.
+Hardware modes are synchronous; Studio cannot cancel until wake. HAL API v4 appends
+optional power callbacks/masks; all v3 peripheral/DMA members remain unchanged.
 
 ## Concepts
 

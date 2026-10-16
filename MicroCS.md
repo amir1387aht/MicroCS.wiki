@@ -20,6 +20,7 @@
 [**Hardware API**](Hardware-API) ·
 [**Peripheral settings & DMA**](Peripheral-Configuration) ·
 [**Drivers**](Device-Drivers) ·
+[**Power management**](Power-Management) ·
 [**Wi-Fi & networking**](Wi-Fi-and-Networking) ·
 [**Examples**](Examples) ·
 [**Porting**](Porting-and-Build-Systems) ·
@@ -123,7 +124,7 @@ starts in 1.7–8 KB of heap; bytecode can run straight from flash.
 
 ### 🔌 Built for devices
 14 peripheral classes, pluggable device drivers (built in: WS2812 `LedStrip` on any pin and hobby `Servo`s on any PWM channel — both optional; opt-in: `U8g2` / `U8x8` for 360+ OLED / LCD displays on [u8g2](U8g2-Displays)), full peripheral settings (pins, pulls, drive, filters — `new SpiConfig { Sck = 6, Dma = true }`), [DMA transfers in the background](DMA) (`SPI.WriteAsync`, `DmaBuffer`), interrupt callbacks, a virtual filesystem (RAM, POSIX, the built-in TinyFS for a few KB of internal flash, LittleFS and
-YAFFS2 on internal flash or SPI NOR/NAND), a job scheduler, a REPL and a script-upload protocol for over-the-wire updates. [Wi-Fi and networking](Wi-Fi-and-Networking) on the ESP32 family and the Pico W (station, soft AP, ESP-NOW, `TcpClient`, `UdpClient`, `Http` with TLS, `HttpServer`, `WebSocket`, NTP, mDNS, `Json`). Opt-in [Bluetooth LE](https://github.com/amir1387aht/MicroCS/blob/main/docs/BLE.md) on ESP32 (NimBLE), Pico W (BTstack), Zephyr and ArduinoBLE: beacons, scanning, GATT server and client, pairing, `BleUart`. Optional [real OS threads](Threads) on FreeRTOS, Zephyr or POSIX: `Thread.RunOn(1, …)` puts C# on the second core of an ESP32 or RP2040.
+YAFFS2 on internal flash or SPI NOR/NAND), a job scheduler, a REPL and a script-upload protocol for over-the-wire updates. [Wi-Fi and networking](Wi-Fi-and-Networking) on the ESP32 family and the Pico W (station, soft AP, ESP-NOW, `TcpClient`, `UdpClient`, `Http` with TLS, `HttpServer`, `WebSocket`, NTP, mDNS, `Json`). Opt-in [Bluetooth LE](Bluetooth-LE) on ESP32 (NimBLE), Pico W (BTstack), Zephyr and ArduinoBLE: beacons, scanning, GATT server and client, pairing, `BleUart`. Optional [real OS threads](Threads) on FreeRTOS, Zephyr or POSIX: `Thread.RunOn(1, …)` puts C# on the second core of an ESP32 or RP2040.
 
 </td>
 </tr>
@@ -288,7 +289,7 @@ scheduler, sensors, displays, motors, every peripheral, console games), a serial
 <p align="center"><img src="assets/studio_intellisense.svg" alt="MicroCS Studio: parameter info while typing a call, and the serial plotter" width="860"></p>
 
 **Ready-to-flash firmware** in every [release](https://github.com/amir1387aht/MicroCS/releases/latest):
-Raspberry Pi Pico / Pico 2 / Pico W / Pico 2 W (with Wi-Fi) / RP2040-Zero (`.uf2`), ESP32 / S3 / C2 / C3 / C6 (`.bin`) and the STM32
+Raspberry Pi Pico / Pico 2 / Pico W / Pico 2 W (with Wi-Fi) / RP2040-Zero (`.uf2`), ESP32 / S2 / S3 / C2 / C3 / C5 / C6 / C61 / H2 / P4 (`.bin`; Wi-Fi/ESP-NOW and BLE where the chip supports them) and the STM32
 boards Nucleo-F401RE / F411RE / F446RE / G474RE / L476RG / H743ZI and Black Pill F411CE
 (`.bin` / `.hex`, [details](Port-STM32-Firmware)).
 
@@ -447,7 +448,7 @@ sensor.Characteristic("180D", "2A37").Subscribe(d => Console.WriteLine($"{d[1]} 
 ```
 
 Turn it on (`sdkconfig.ble`, `-DMICROCS_BLE=ON`, `overlay-ble.conf`, `make_arduino.py --ble`)
-and find the whole API in [BLE.md](https://github.com/amir1387aht/MicroCS/blob/main/docs/BLE.md).
+and find the whole API in [BLE.md](Bluetooth-LE).
 
 <p align="right"><a href="#readme-top">back to top ↑</a></p>
 

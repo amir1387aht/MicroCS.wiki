@@ -1,9 +1,10 @@
 # MicroCS for ESP32 (ESP-IDF 5.x)
 
-ESP32, ESP32-S2, S3, C2, C3, C5, C6, H2 and P4: every peripheral, plus **Wi-Fi and networking**
+ESP32, ESP32-S2, S3, C2, C3, C5, C6, C61, H2 and P4: every peripheral, plus **Wi-Fi and networking**
 from C# on the chips with a radio (`Wifi`, ESP-NOW, SNTP, mDNS, ping, TCP/UDP sockets, HTTP +
 HTTPS) — see [NETWORK.md](Wi-Fi-and-Networking). Chips without Wi-Fi (H2, P4) build the same
-port without it; Bluetooth is not used.
+port without it. BLE-capable release targets include NimBLE; S2 and P4 have no onboard BLE.
+See [Bluetooth LE](Bluetooth-LE).
 
 ## Quick start — MicroCS as the whole firmware
 
@@ -190,7 +191,7 @@ builds are still available for users who deliberately disable networking.
 
 Included in BLE-capable release images; opt-in for custom builds:
 [`sdkconfig.ble`](https://github.com/amir1387aht/MicroCS/blob/main/ports/esp32/example/sdkconfig.ble) turns on NimBLE and
-`CONFIG_MICROCS_BLE` (C# `Ble`, `BleService`, `BleConnection`, `BleUart`; [BLE.md](https://github.com/amir1387aht/MicroCS/blob/main/docs/BLE.md)):
+`CONFIG_MICROCS_BLE` (C# `Ble`, `BleService`, `BleConnection`, `BleUart`; [BLE.md](Bluetooth-LE)):
 
 ```sh
 idf.py -D SDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig.ble" set-target esp32s3 build flash monitor
@@ -306,3 +307,9 @@ is single-threaded, as before. See [docs/THREADS.md](Threads).
 The example is built the way a user builds it (copied to a new folder, MicroCS in
 `components/MicroCS`) with the `espressif/idf:v5.3.2` image for ESP32, ESP32-S3, ESP32-C2,
 ESP32-C3 and ESP32-C6 — Wi-Fi and networking included.
+
+## Power management
+
+See [sleep, wake pins and shutdown](Power-Management) for the exact support matrix,
+`Hal.Has("Power.LightSleep")` / `Power.DeepSleep.Pin` checks, GPIO restrictions and
+Studio/recovery precautions. Unsupported modes throw; they do not fall back to delay.

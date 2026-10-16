@@ -33,7 +33,7 @@ python3 tools/make_arduino.py --profile lowram --define MCS_ENABLE_LINQ=0 --no-w
 **Bluetooth LE**: `python3 tools/make_arduino.py --ble` adds C# `Ble`, `BleService` and
 `BleUart` on the ArduinoBLE library (Nano 33 BLE / IoT, Nano RP2040 Connect, UNO R4 WiFi …;
 the package then depends on ArduinoBLE). Advertising, scanning and the GATT server work; the
-GATT client (`Ble.Connect`) and pairing do not — [BLE.md](https://github.com/amir1387aht/MicroCS/blob/main/docs/BLE.md#arduino-arduinoble).
+GATT client (`Ble.Connect`) and pairing do not — [BLE.md](Bluetooth-LE#arduino-arduinoble).
 
 `--profile`, `--define`, `--no-ws2812`, `--no-servo`, `--ble` and `--fs` (`littlefs`, `yaffs2`, or the
 built-in `tinyfs`) are written at the top of that file. Port
@@ -95,3 +95,9 @@ cfg.fs_ops = &mcs_arduino_fs_ops; cfg.fs_ctx = &files;      // mcs_runtime_cfg_t
 `SPIFFS`, `FFat`, `SD`, `SD_MMC`, `SDFS`. On other cores include `<SD.h>` in the sketch and use
 `MCS_ARDUINO_SD_FS(SD)` after `SD.begin(cs)` (the SD library cannot rename, so `File.Move` /
 `mv` copy the file and delete the original; directories cannot be moved there).
+
+## Power management
+
+See [sleep, wake pins and shutdown](Power-Management) for the exact support matrix,
+`Hal.Has("Power.LightSleep")` / `Power.DeepSleep.Pin` checks, GPIO restrictions and
+Studio/recovery precautions. Unsupported modes throw; they do not fall back to delay.

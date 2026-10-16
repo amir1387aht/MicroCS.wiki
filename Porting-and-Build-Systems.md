@@ -165,7 +165,7 @@ script at the next safe point. Peripheral events from ISRs go through `mcs_hal_p
    opens; with lwIP / BSD sockets `TcpClient`, `UdpClient` and `Http` work as they are
    ([NETWORK.md](Wi-Fi-and-Networking#porting-a-network-backend)). Bluetooth LE — fill an `mcs_ble_t`
    (`include/mcs_ble.h`), call `mcs_ble_set()` the same way and build with
-   `MCS_ENABLE_BLE=1` ([BLE.md](https://github.com/amir1387aht/MicroCS/blob/main/docs/BLE.md#c-api-for-ports)).
+   `MCS_ENABLE_BLE=1` ([BLE.md](Bluetooth-LE#c-api-for-ports)).
 7. Run `examples/hardware/*.cs` on the board — they are the acceptance tests for a port.
 8. Send a pull request: add a `tools/check_ports.sh`-style compile check if the SDK headers are
    freely downloadable.
@@ -197,3 +197,9 @@ and TinyFS). CI runs it for 18 popular STM32 boards across 12 families (Blue Pil
 F401/F411, F4 Discovery, Nucleo F0/F4/F7/G0/G4/H5/H7/L0/L4/U5/WB) as parallel jobs with the ST
 headers cached, builds the RP2 example for `pico` and `pico2`, and builds
 the ESP-IDF example for ESP32, S3, C3 and C6 (`.github/workflows/ci.yml`).
+
+## Hardware power management
+
+HAL API v4 appends optional power-mode masks and validation/entry callbacks. See
+[the power port contract](Power-Management#implementing-a-port-hal-api-v4); unsupported ports
+leave them zero. Rebuild applications against the new header (no binary ABI promise).

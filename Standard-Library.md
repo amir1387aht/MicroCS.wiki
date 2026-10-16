@@ -86,6 +86,7 @@ to save ~12 KB of flash; `List<T>` methods such as `Find`, `ForEach`, `Exists`, 
 
 | Type | Kind | Properties | Methods | Notes |
 |---|---|---|---|---|
+| **Power** | static | `WakePin` `WakeHigh` | `Sleep(·)` `SetWakePin(·, ·)` `ClearWakePin()` `LightSleep(…)` `DeepSleep(…)` `Shutdown()` | capability-gated hardware modes; [power management](Power-Management) |
 | **Hal** | static | `Board` `Micros` `UniqueId` `CpuHz` `DroppedEvents` | `Has(·)` `Poll()` `Run(…)` `DelayMicroseconds(·)` `Reset()` `OnEvent(·, ·)` `Post(…)` `Options(…)` | consts `Board`, `ApiVersion` |
 | **GPIO** | static | — | `Configure(·, ·)` `Mode(·, ·)` `Write(·, ·)` `Read(·)` `Toggle(·)` `Pin(·)` `OnChange(·, ·, ·)` `Off(·)` `PulseIn(…)` | consts `Input Output InputPullUp InputPullDown OpenDrain Analog Rising Falling Both`, `PullDefault PullNone PullUp PullDown PullBoth`, `SpeedDefault SpeedLow SpeedMedium SpeedHigh SpeedVeryHigh`; `Configure(pin, GpioConfig)` ([settings](Peripheral-Configuration)) |
 | **Pin** | instance | `Value` `Number` | `Write(·)` `Read()` `Toggle()` `High()` `Low()` `SetMode(·)` `OnChange(·, ·)` `Configure(·)` | `new Pin(pin[, mode or GpioConfig])`; pin = number or name (`"PA5"`, `"GPIO21"`, `"LED"`) |
@@ -154,7 +155,7 @@ to save ~12 KB of flash; `List<T>` methods such as `Find`, `ForEach`, `Exists`, 
 
 | Type | Kind | Properties | Methods | Notes |
 |---|---|---|---|---|
-| **Ble** | static | `Enabled` `OptionNames` `ScanInterval` `ScanWindow` `Backend` `Name` `Address` `AddressType` `TxPower` `Mtu` `Appearance` `IoCapability` `Bonding` `Mitm` `SecureConnections` `Phy` `Passkey` `MaxConnections` `Timeout` `AutoAdvertise` `DroppedEvents` `Advertising` `Scanning` `Services` `Connections` `Connected` `Bonds` | `Enable()` `Disable()` `Reset()` `CanReadOption(·)` `CanSetOption(·)` `Has(·)` `StartAdvertising(…)` `StopAdvertising()` `Scan(…)` `StartScan(…)` `StopScan()` `AddService(·)` `ClearServices()` `Connect(…)` `OnConnect(·)` `OnDisconnect(·)` `OnEvent(·)` `OnPasskey(·)` `Poll()` `EventName(·)` `RemoveBond(·)` `ClearBonds()` | opt-in (`MCS_ENABLE_BLE`); `Has(feature)`, `Event*`, `Io*`, `Passkey*`, `Phy*` consts ([BLE.md](https://github.com/amir1387aht/MicroCS/blob/main/docs/BLE.md)) |
+| **Ble** | static | `Enabled` `OptionNames` `ScanInterval` `ScanWindow` `Backend` `Name` `Address` `AddressType` `TxPower` `Mtu` `Appearance` `IoCapability` `Bonding` `Mitm` `SecureConnections` `Phy` `Passkey` `MaxConnections` `Timeout` `AutoAdvertise` `DroppedEvents` `Advertising` `Scanning` `Services` `Connections` `Connected` `Bonds` | `Enable()` `Disable()` `Reset()` `CanReadOption(·)` `CanSetOption(·)` `Has(·)` `StartAdvertising(…)` `StopAdvertising()` `Scan(…)` `StartScan(…)` `StopScan()` `AddService(·)` `ClearServices()` `Connect(…)` `OnConnect(·)` `OnDisconnect(·)` `OnEvent(·)` `OnPasskey(·)` `Poll()` `EventName(·)` `RemoveBond(·)` `ClearBonds()` | opt-in (`MCS_ENABLE_BLE`); `Has(feature)`, `Event*`, `Io*`, `Passkey*`, `Phy*` consts ([BLE.md](Bluetooth-LE)) |
 | **BleAdvertisement** | instance | `Name` `Connectable` `Interval` `Duration` `IncludeTxPower` `Appearance` `Flags` `Raw` `ScanResponse` | `AddServiceUuid(·)` `SetManufacturerData(·, ·)` `AddServiceData(·, ·)` `Build()` `BuildScanResponse()` | `new BleAdvertisement([name])` — advertising data |
 | **BleAdvertisement** | static | — | `IBeacon(…)` `EddystoneUrl(…)` `EddystoneUid(…)` | beacon presets |
 | **BleDevice** | instance | `Address` `AddressType` `Name` `Rssi` `Connectable` `TxPower` `Appearance` `Flags` `ServiceUuids` `ManufacturerData` `CompanyId` `Data` `ScanResponse` `IsIBeacon` `BeaconUuid` `BeaconMajor` `BeaconMinor` `BeaconPower` `EddystoneUrl` | `HasService(·)` `ServiceData(·)` `Connect(…)` `ToString()` | returned by `Ble.Scan` / `Ble.StartScan` |
@@ -194,4 +195,4 @@ Enums: `StringSplitOptions` (`None`, `RemoveEmptyEntries`, `TrimEntries`), `Stri
 `IndexOf` `LastIndexOf` `Contains` `StartsWith` `EndsWith` `Replace` `Equals` and `string.Equals` / `string.Compare`;
 its values are tagged ints, so `IndexOf(s, StringComparison.Ordinal)` is never taken for a start index.
 
-_1319 members in 109 tables._
+_1327 members in 110 tables._
