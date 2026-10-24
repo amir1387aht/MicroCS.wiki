@@ -51,6 +51,7 @@ C# for microcontrollers: a compact C# compiler and VM that runs on ESP32, Raspbe
 
 * [Language](Language)
 * [Standard Library](Standard-Library)
+* [JSON](JSON)
 * [Standalone Firmware](Standalone-Firmware)
 * [MicroCS Studio](MicroCS-Studio)
 * [Examples](Examples)
