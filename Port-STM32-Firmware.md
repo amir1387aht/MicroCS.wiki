@@ -47,7 +47,7 @@ everything (`auto` profile from the chip's memory).
 
 The four PWM pins start as timer outputs (low); `new Pin(...)` on one of them turns it back
 into a GPIO. Native CAN needs an external transceiver; F401/F411 need an MCP2515 controller
-and transceiver on SPI2. See [CAN setup](https://github.com/amir1387aht/MicroCS/blob/main/docs/CAN.md). The CAN controller starts
+and transceiver on SPI2. See [CAN setup](CAN-Bus). The CAN controller starts
 only when a script calls `CAN.Open`; bitrate, listen-only and loopback are configurable.
 SPI2 uses board wiring: use `SPI.Open(0, 1000000, 0)` rather than overriding SPI pins.
 ADC, DAC and other peripheral/pin mappings still use the [CubeMX route](Port-STM32).
@@ -75,7 +75,7 @@ sh tools/build_stm32_firmware.sh nucleo_f446re        # -> build/fw/stm32/microc
 
 Needs `arm-none-eabi-gcc` (Arm GNU Toolchain or `apt install gcc-arm-none-eabi libnewlib-arm-none-eabi`);
 the script downloads the STM32Cube HAL + CMSIS of the family once (into `build/sdk`, or set
-`STM32_SDK`). Board setup: [`board.c`](https://github.com/amir1387aht/MicroCS/blob/main/ports/stm32/firmware/board.c); memory map: [`stm32.ld`](https://github.com/amir1387aht/MicroCS/blob/main/ports/stm32/firmware/stm32.ld).
+`STM32_SDK`). Board setup: [`board.c`](https://github.com/amir1387aht/MicroCS/blob/feat/file-streams-template-filter/ports/stm32/firmware/board.c); memory map: [`stm32.ld`](https://github.com/amir1387aht/MicroCS/blob/feat/file-streams-template-filter/ports/stm32/firmware/stm32.ld).
 To add a board, add a line to the table in the script and a block in `board.c` (console
 UART + pins, LED, clock).
 

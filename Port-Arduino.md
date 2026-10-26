@@ -10,7 +10,7 @@ ESP32-S3, ESP32-C3, Raspberry Pi Pico, Pico 2 and the Nano 33 BLE (nRF52840, Mbe
 ## Install
 
 ```sh
-python3 tools/make_arduino.py      # → dist/arduino/MicroCS-1.17.0.zip
+python3 tools/make_arduino.py      # → dist/arduino/MicroCS-1.18.0.zip
 ```
 
 Arduino IDE: *Sketch → Include Library → Add .ZIP Library…*. PlatformIO:
@@ -20,7 +20,7 @@ Arduino IDE: *Sketch → Include Library → Add .ZIP Library…*. PlatformIO:
 
 The Arduino IDE cannot pass `-D` options to a library, so the package carries its
 configuration in **`src/mcs_user_config.h`** (a copy of
-[`config/mcs_user_config.h`](https://github.com/amir1387aht/MicroCS/blob/main/config/mcs_user_config.h): every option set to its
+[`config/mcs_user_config.h`](https://github.com/amir1387aht/MicroCS/blob/feat/file-streams-template-filter/config/mcs_user_config.h): every option set to its
 default value; with `--profile NAME`, to that profile's values, written by
 `tools/gen_config.py`). Edit it in the installed library (`Arduino/libraries/MicroCS/src/`), or bake
 your own settings into the package:
@@ -42,16 +42,16 @@ options such as `MCS_ARDUINO_NO_WIRE` go there too. PlatformIO projects use the 
 
 ## Examples
 
-* [`MicroCS_REPL`](https://github.com/amir1387aht/MicroCS/blob/main/ports/arduino/examples/MicroCS_REPL/MicroCS_REPL.ino) — **the board becomes a complete
+* [`MicroCS_REPL`](https://github.com/amir1387aht/MicroCS/blob/feat/file-streams-template-filter/ports/arduino/examples/MicroCS_REPL/MicroCS_REPL.ino) — **the board becomes a complete
   MicroCS device**: C# REPL on `Serial`, files on LittleFS (ESP32 / RP2040), `/boot.cs`,
   `/jobs.cfg` and `/main.cs` at start-up, and the protocol
   [MicroCS Studio](https://amir1387aht.github.io/MicroCS/) and `tools/mcs_remote.py` use.
   ESP32: choose a *Partition Scheme* with SPIFFS/LittleFS (the default has one). RP2040: choose
   a *Flash Size* with an FS part (e.g. "2MB (Sketch: 1MB, FS: 1MB)"), otherwise files are kept
   in RAM.
-* [`MicroCS_SD`](https://github.com/amir1387aht/MicroCS/blob/main/ports/arduino/examples/MicroCS_SD/MicroCS_SD.ino) — the same with the files on an SD card
+* [`MicroCS_SD`](https://github.com/amir1387aht/MicroCS/blob/feat/file-streams-template-filter/ports/arduino/examples/MicroCS_SD/MicroCS_SD.ino) — the same with the files on an SD card
   (any core with the SD library).
-* [`MicroCS_Embed`](https://github.com/amir1387aht/MicroCS/blob/main/ports/arduino/examples/MicroCS_Embed/MicroCS_Embed.ino) — your sketch keeps `loop()`
+* [`MicroCS_Embed`](https://github.com/amir1387aht/MicroCS/blob/feat/file-streams-template-filter/ports/arduino/examples/MicroCS_Embed/MicroCS_Embed.ino) — your sketch keeps `loop()`
   and runs C# from it.
 
 ## Mapping
@@ -76,7 +76,7 @@ mcs_arduino_i2s_pins(0, 26, 25, 22, 35);               // I2S.Open(0, ...): bclk
 | `PWM` | `analogWrite` + frequency (12-bit duty on ESP32, 16-bit on RP2040 / Teensy) |
 | `LedStrip` | `ws2812` driver (`tools/make_arduino.py --no-ws2812` leaves it out): WS2812 on any pin: RMT (ESP32 core 3), PIO (Arduino-Pico), otherwise Adafruit_NeoPixel when the sketch includes `<Adafruit_NeoPixel.h>`; `"NEOPIXEL"` = `PIN_NEOPIXEL` / `PIN_RGB_LED` |
 | `I2S` | ESP32 (IDF standard-mode driver, TX / RX / duplex), RP2040 (`I2S` library, WS = BCLK + 1) |
-| `CAN` | Native classic CAN on ESP32 TWAI; external MCP2515 over SPI/GPIO on other cores ([setup](https://github.com/amir1387aht/MicroCS/blob/main/docs/CAN.md)) |
+| `CAN` | Native classic CAN on ESP32 TWAI; external MCP2515 over SPI/GPIO on other cores ([setup](CAN-Bus)) |
 | `Watchdog` | ESP32 task watchdog, RP2040, AVR |
 | `Timer` | software timers, run from the REPL loop / `Hal.Poll()` |
 | `RTC` | software clock from `millis()` |
@@ -104,7 +104,7 @@ Studio/recovery precautions. Unsupported modes throw; they do not fall back to d
 
 ## Rotary encoders
 
-[RotaryEncoder](https://github.com/amir1387aht/MicroCS/blob/main/docs/ENCODER.md) prefers PCNT on ESP32 and PIO on Arduino-Pico,
+[RotaryEncoder](Rotary-Encoders) prefers PCNT on ESP32 and PIO on Arduino-Pico,
 with software GPIO decoding only when no native backend supports the selected
 pins. `encoder.Backend` reports the actual selection. See the guide for pin
 bindings, resource ownership, setup and counter-service limits.

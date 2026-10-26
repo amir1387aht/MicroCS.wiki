@@ -58,7 +58,7 @@ Copy (or `git submodule add`) MicroCS into the project, e.g. `Middlewares/MicroC
 
 ### 3. Start it
 
-Copy [`example_main.c`](https://github.com/amir1387aht/MicroCS/blob/main/ports/stm32/example_main.c) to `Core/Src/microcs_main.c`, change
+Copy [`example_main.c`](https://github.com/amir1387aht/MicroCS/blob/feat/file-streams-template-filter/ports/stm32/example_main.c) to `Core/Src/microcs_main.c`, change
 the handle names (`huart2`, `hi2c1`, `hspi1`, `hadc1`, `htim3`, …) and `board.name`, and call
 it from `main.c`:
 

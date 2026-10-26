@@ -8,11 +8,11 @@
 **Write firmware logic in C#. Run it on any microcontroller. Update it without reflashing.**
 
 [![CI](https://github.com/amir1387aht/MicroCS/actions/workflows/ci.yml/badge.svg)](https://github.com/amir1387aht/MicroCS/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-8b5cf6?style=flat-square)](https://github.com/amir1387aht/MicroCS/blob/main/LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-8b5cf6?style=flat-square)](https://github.com/amir1387aht/MicroCS/blob/feat/file-streams-template-filter/LICENSE)
 [![C99](https://img.shields.io/badge/C-C99%20·%20zero%20deps-06b6d4?style=flat-square&logo=c)](Porting-and-Build-Systems)
-[![Version](https://img.shields.io/badge/version-1.17.0-8b5cf6?style=flat-square)](Changelog)
+[![Version](https://img.shields.io/badge/version-1.18.0-8b5cf6?style=flat-square)](Changelog)
 [![Tests](https://img.shields.io/badge/tests-79%20script%20runs%20·%20242%20unit%20·%20protocol%20·%20network-22c55e?style=flat-square)](Testing)
-[![.NET parity](https://img.shields.io/badge/.NET%208-byte--identical%20output-512bd4?style=flat-square&logo=dotnet)](https://github.com/amir1387aht/MicroCS/blob/main/tools/verify_dotnet.sh)
+[![.NET parity](https://img.shields.io/badge/.NET%208-byte--identical%20output-512bd4?style=flat-square&logo=dotnet)](https://github.com/amir1387aht/MicroCS/blob/feat/file-streams-template-filter/tools/verify_dotnet.sh)
 [![Ports](https://img.shields.io/badge/ports-STM32%20·%20ESP32%20·%20RP2040%2FRP2350%20·%20Zephyr%20·%20Arduino-f59e0b?style=flat-square)](Porting-and-Build-Systems)
 
 [**Getting started**](Getting-Started) ·
@@ -123,7 +123,7 @@ starts in 1.7–8 KB of heap; bytecode can run straight from flash.
 <td width="33%" valign="top">
 
 ### 🔌 Built for devices
-Hardware-first [A/B rotary encoders](https://github.com/amir1387aht/MicroCS/blob/main/docs/ENCODER.md) (`RotaryEncoder`, optional push button),
+Hardware-first [A/B rotary encoders](Rotary-Encoders) (`RotaryEncoder`, optional push button),
 14 peripheral classes, pluggable device drivers (built in: WS2812 `LedStrip` on any pin and hobby `Servo`s on any PWM channel — both optional; opt-in: `U8g2` / `U8x8` for 360+ OLED / LCD displays on [u8g2](U8g2-Displays)), full peripheral settings (pins, pulls, drive, filters — `new SpiConfig { Sck = 6, Dma = true }`), [DMA transfers in the background](DMA) (`SPI.WriteAsync`, `DmaBuffer`), interrupt callbacks, a virtual filesystem (RAM, POSIX, the built-in TinyFS for a few KB of internal flash, LittleFS and
 YAFFS2 on internal flash or SPI NOR/NAND), a job scheduler, a REPL and a script-upload protocol for over-the-wire updates. [Wi-Fi and networking](Wi-Fi-and-Networking) on the ESP32 family and Pico W / Pico 2 W: station, soft AP, TCP/UDP, HTTP, web servers, WebSocket, NTP, mDNS and `Json`; ESP-NOW and HTTPS/TLS are ESP32-specific, and other features vary by backend. [Bluetooth LE](Bluetooth-LE) on ESP32 (NimBLE), Pico W / Pico 2 W (BTstack), Zephyr and ArduinoBLE (opt-in for custom builds; enabled in BLE-capable ESP32 release images): beacons, scanning, GATT server and client, pairing, `BleUart`. Optional [real OS threads](Threads) on FreeRTOS, Zephyr or POSIX: `Thread.RunOn(1, …)` puts C# on the second core of an ESP32 or RP2040.
 
@@ -221,7 +221,7 @@ mcs_register_module(vm, "Motor", motor_fns);              /* C#: Motor.Speed(120
 ```
 
 …and call C# from C with `mcs_call(vm, "OnButton", argc, argv, &result)`.
-A complete, runnable version is [`examples/quickstart_embed.c`](https://github.com/amir1387aht/MicroCS/blob/main/examples/quickstart_embed.c)
+A complete, runnable version is [`examples/quickstart_embed.c`](https://github.com/amir1387aht/MicroCS/blob/feat/file-streams-template-filter/examples/quickstart_embed.c)
 (`make quickstart`); everything else is in [EMBEDDING.md](Embedding).
 
 ## ② Option 2 — build a complete C# firmware with a REPL
@@ -259,7 +259,7 @@ int main(void) {
 Flash it, open a serial terminal and type C#:
 
 ```text
-MicroCS 1.17.0 C# REPL. .help for commands, Ctrl-E paste mode, Ctrl-A machine mode.
+MicroCS 1.18.0 C# REPL. .help for commands, Ctrl-E paste mode, Ctrl-A machine mode.
 > var led = new Pin("LED", GPIO.Output);
 > led.Toggle();
 > led.Value
@@ -279,7 +279,7 @@ python3 tools/mcs_remote.py --port /dev/ttyACM0 repl          # terminal (Ctrl-]
 ```
 
 Or do it all in the browser: open **[MicroCS Studio](https://amir1387aht.github.io/MicroCS/)**
-(or [`tools/studio/index.html`](https://github.com/amir1387aht/MicroCS/blob/main/tools/studio/index.html) offline) in Chrome or Edge, click **Connect** and you get a file manager (upload, download, rename, delete), a C#
+(or [`tools/studio/index.html`](https://github.com/amir1387aht/MicroCS/blob/feat/file-streams-template-filter/tools/studio/index.html) offline) in Chrome or Edge, click **Connect** and you get a file manager (upload, download, rename, delete), a C#
 editor in Visual Studio's dark look with IntelliSense (member lists with docs, parameter info,
 hover, find/replace, format) that saves to and runs on the device, 200+ templates (boot scripts, every peripheral with its settings, DMA, U8g2 displays, Wi-Fi and networking, Bluetooth LE, power management,
 scheduler, sensors, displays, motors, every peripheral, console games), a serial plotter and the REPL — no install
@@ -309,10 +309,10 @@ Raspberry Pi Pico / Pico 2 / Pico W / Pico 2 W (with Wi-Fi) / RP2040-Zero (`.uf2
 boards Nucleo-F401RE / F411RE / F446RE / G474RE / L476RG / H743ZI and Black Pill F411CE
 (`.bin` / `.hex`, [details](Port-STM32-Firmware)).
 
-Ready-made firmware projects: [`ports/rp2/example`](https://github.com/amir1387aht/MicroCS/tree/main/ports/rp2/example) (Pico / Pico 2 / Pico W),
-[`ports/esp32/example`](https://github.com/amir1387aht/MicroCS/tree/main/ports/esp32/example) (ESP-IDF), [`ports/stm32/example_main.c`](https://github.com/amir1387aht/MicroCS/blob/main/ports/stm32/example_main.c)
-(any CubeMX project), [`ports/zephyr/example`](https://github.com/amir1387aht/MicroCS/tree/main/ports/zephyr/example),
-[`ports/arduino/examples/MicroCS_REPL`](https://github.com/amir1387aht/MicroCS/tree/main/ports/arduino/examples/MicroCS_REPL).
+Ready-made firmware projects: [`ports/rp2/example`](https://github.com/amir1387aht/MicroCS/tree/feat/file-streams-template-filter/ports/rp2/example) (Pico / Pico 2 / Pico W),
+[`ports/esp32/example`](https://github.com/amir1387aht/MicroCS/tree/feat/file-streams-template-filter/ports/esp32/example) (ESP-IDF), [`ports/stm32/example_main.c`](https://github.com/amir1387aht/MicroCS/blob/feat/file-streams-template-filter/ports/stm32/example_main.c)
+(any CubeMX project), [`ports/zephyr/example`](https://github.com/amir1387aht/MicroCS/tree/feat/file-streams-template-filter/ports/zephyr/example),
+[`ports/arduino/examples/MicroCS_REPL`](https://github.com/amir1387aht/MicroCS/tree/feat/file-streams-template-filter/ports/arduino/examples/MicroCS_REPL).
 No board yet? `make && ./mcs --repl --sim` gives you the same REPL on your PC with a
 simulated board. Details: [STANDALONE.md](Standalone-Firmware).
 
@@ -357,13 +357,13 @@ argument blocks are counted in the VM pool. No manual stack-sizing loop is neede
 ordinary execution within those ceilings, provided enough pool memory remains.
 
 A dedicated **32-bit CI regression uses a hard 40 KiB application pool** for the representative
-[two-file OLED menu](https://github.com/amir1387aht/MicroCS/tree/main/tests/projects/oled_menu): source compilation/checks, real U8g2,
+[two-file OLED menu](https://github.com/amir1387aht/MicroCS/tree/feat/file-streams-template-filter/tests/projects/oled_menu): source compilation/checks, real U8g2,
 three fonts, repeated Project restarts and redraw callbacks. It keeps the compiler,
 libraries, fonts, diagnostics, numeric precision and normal profile stack/frame limits;
 it does not use a reduced feature profile. This is a tested application budget, **not** a
 promise that arbitrary C# programs or the entire board firmware fit in 40 KiB.
 
-A separate [larger-app regression](https://github.com/amir1387aht/MicroCS/tree/main/tests/projects/oled_repeat) uses a **64 KiB
+A separate [larger-app regression](https://github.com/amir1387aht/MicroCS/tree/feat/file-streams-template-filter/tests/projects/oled_repeat) uses a **64 KiB
 32-bit pool** for 2,000 upload/check/run cycles, changing compiled content and
 source size while retaining 7,500 extra bytes and live GPIO/hardware-timer callbacks.
 Method syntax trees are released one at a time; compiler/VFS scratch grows from
@@ -379,7 +379,7 @@ Native SDK/driver allocations, RTOS task stacks and other firmware memory still 
 own headroom. For a small application pool, prefer a flash filesystem over RAMFS, which
 consumes the pool too.
 
-See [Memory budgets and Studio reports](https://github.com/amir1387aht/MicroCS/blob/main/docs/MEMORY.md) for the exact counters,
+See [Memory budgets and Studio reports](Memory-Budgets) for the exact counters,
 40 KiB configuration and test scope, and [Low-resource targets](Small-MCUs)
 for profile-specific trade-offs and precompiled images.
 
@@ -428,10 +428,10 @@ CAN.Send(0, 0x123, new byte[] { 1, 2, 3 });
 | [DMA / async transfers](DMA) | `DmaBuffer` `…Async` | sync fallback | ✅ SPI, QSPI, memcpy | ✅ SPI, memcpy | sync fallback | sync fallback |
 
 Full reference: [HAL.md](Hardware-API) · add your own devices: [DRIVERS.md](Device-Drivers) · generated API list: [STDLIB.md](Standard-Library) ·
-17 commented, runnable scripts: [examples/hardware](https://github.com/amir1387aht/MicroCS/tree/main/examples/hardware)
+17 commented, runnable scripts: [examples/hardware](https://github.com/amir1387aht/MicroCS/tree/feat/file-streams-template-filter/examples/hardware)
 (blink, button IRQ, PWM fade/servo/tone, I²C scan, TMP102, MPU-6050, SPI, ADC voltmeter, DAC
 wave, UART protocol, timers, I²S audio, QSPI flash, CAN, watchdog/RTC, data logger) · displays:
-[examples/u8g2](https://github.com/amir1387aht/MicroCS/tree/main/examples/u8g2) (optional, `./build/mcs_u8g2 --oled` draws them in the terminal).
+[examples/u8g2](https://github.com/amir1387aht/MicroCS/tree/feat/file-streams-template-filter/examples/u8g2) (optional, `./build/mcs_u8g2 --oled` draws them in the terminal).
 
 <p align="right"><a href="#readme-top">back to top ↑</a></p>
 
@@ -518,16 +518,16 @@ integrations:
 | **pico-sdk** | `add_subdirectory(MicroCS)` with `MICROCS_PORT=rp2` | links the right `hardware_*` libraries |
 | **Zephyr** | `west init -m …/MicroCS --mf ports/zephyr/west.yml`, or add as a module + `CONFIG_MICROCS=y` | devicetree aliases select the devices |
 | **PlatformIO** | `lib_deps = https://github.com/amir1387aht/MicroCS` | `library.json` picks the port from the framework |
-| **Arduino IDE** | `python3 tools/make_arduino.py` → install `dist/arduino/MicroCS-1.17.0.zip` | `#include <MicroCS.h>` |
+| **Arduino IDE** | `python3 tools/make_arduino.py` → install `dist/arduino/MicroCS-1.18.0.zip` | `#include <MicroCS.h>` |
 | Keil / IAR / SEGGER / others | add the `.c` files; nothing else needed | no compiler extensions required |
 
 When MicroCS lives inside your SDK project it uses **your SDK's own headers and drivers**
 (Cube HAL handles, ESP-IDF drivers, pico-sdk `hardware_*`, Zephyr devices) — it never ships
 its own register definitions, so it follows whatever chip variant and clock setup you
 configured. Tuning is done in one project header, **`mcs_user_config.h`** (copy
-[`config/mcs_user_config.h`](https://github.com/amir1387aht/MicroCS/blob/main/config/mcs_user_config.h): every option set to its default value,
+[`config/mcs_user_config.h`](https://github.com/amir1387aht/MicroCS/blob/feat/file-streams-template-filter/config/mcs_user_config.h): every option set to its default value,
 edit what you need; found automatically by every build integration), or with `-D` flags, which
-still win ([CONFIGURATION.md](Configuration)); 7 [profiles](https://github.com/amir1387aht/MicroCS/tree/main/include/profiles) —
+still win ([CONFIGURATION.md](Configuration)); 7 [profiles](https://github.com/amir1387aht/MicroCS/tree/feat/file-streams-template-filter/include/profiles) —
 `python3 tools/gen_config.py --profile lowram -o mcs_user_config.h` writes the header with a
 profile's defaults. The `auto`
 profile picks the right one from the target's RAM and flash size — CMake `MICROCS_RAM_KB` /
@@ -538,14 +538,14 @@ it is the default for `MICROCS_PORT=stm32` and on Zephyr.
 
 | Target | Port | Verified in CI |
 |---|---|---|
-| **STM32** C0 · F0 · F1 · F2 · F3 · F4 · F7 · G0 · G4 · H5 · H7 · L0 · L1 · L4 · L5 · U5 · WB · WL — parts with ≥ 16 KB RAM and ≥ 64 KB flash ([list](Port-STM32#supported-parts)) | [`ports/stm32`](https://github.com/amir1387aht/MicroCS/tree/main/ports/stm32) | compiled `-Werror` against the official STM32Cube HAL of each family, with the default and the `auto` profile; [ready-to-flash firmware](Port-STM32-Firmware) for 7 boards built, the F4 and H743 images booted in the Renode emulator (REPL, files in internal flash) |
-| **ESP32** · S2 · S3 · C2 · C3 · C5 · C6 · H2 · P4 — Wi-Fi + networking on every chip with a radio | [`ports/esp32`](https://github.com/amir1387aht/MicroCS/tree/main/ports/esp32) | example firmware (Wi-Fi, TLS, LittleFS) built with ESP-IDF 5.3 for ESP32, S3, C2, C3, C6 |
-| **RP2040 / RP2350** (Pico, Pico 2, Pico W, Pico 2 W — Wi-Fi on the W boards) | [`ports/rp2`](https://github.com/amir1387aht/MicroCS/tree/main/ports/rp2) | complete firmware built with pico-sdk for `pico`, `pico2`, and `pico_w` / `pico2_w` with Wi-Fi |
-| Every **Zephyr** board (nRF52/53/54, NXP, STM32, SAM, RP2040, …) | [`ports/zephyr`](https://github.com/amir1387aht/MicroCS/tree/main/ports/zephyr) | Zephyr 4.1 firmware built for `native_sim`, nRF52840 DK (UART + USB), Pico, Nucleo-F429ZI; the `native_sim` build is run (REPL, Studio protocol, LittleFS, jobs) |
-| Every 32-bit **Arduino** core (ESP32, RP2040, SAMD, nRF52, STM32duino, Teensy, UNO R4) | [`ports/arduino`](https://github.com/amir1387aht/MicroCS/tree/main/ports/arduino) | every example compiled for ESP32, S3, C3, Pico, Pico 2, Nano 33 BLE |
-| Bare-metal Cortex-M0/M4/M33 reference firmware | [`ports/cortex-m`](https://github.com/amir1387aht/MicroCS/tree/main/ports/cortex-m) | built and executed by `make cm-check` |
-| Linux / macOS host (CLI, REPL, simulator board + radio, real sockets / HTTP) | [`ports/unix`](https://github.com/amir1387aht/MicroCS/tree/main/ports/unix) | full test suite |
-| Your chip | [`ports/template`](https://github.com/amir1387aht/MicroCS/tree/main/ports/template) | fill in one table of function pointers |
+| **STM32** C0 · F0 · F1 · F2 · F3 · F4 · F7 · G0 · G4 · H5 · H7 · L0 · L1 · L4 · L5 · U5 · WB · WL — parts with ≥ 16 KB RAM and ≥ 64 KB flash ([list](Port-STM32#supported-parts)) | [`ports/stm32`](https://github.com/amir1387aht/MicroCS/tree/feat/file-streams-template-filter/ports/stm32) | compiled `-Werror` against the official STM32Cube HAL of each family, with the default and the `auto` profile; [ready-to-flash firmware](Port-STM32-Firmware) for 7 boards built, the F4 and H743 images booted in the Renode emulator (REPL, files in internal flash) |
+| **ESP32** · S2 · S3 · C2 · C3 · C5 · C6 · H2 · P4 — Wi-Fi + networking on every chip with a radio | [`ports/esp32`](https://github.com/amir1387aht/MicroCS/tree/feat/file-streams-template-filter/ports/esp32) | example firmware (Wi-Fi, TLS, LittleFS) built with ESP-IDF 5.3 for ESP32, S3, C2, C3, C6 |
+| **RP2040 / RP2350** (Pico, Pico 2, Pico W, Pico 2 W — Wi-Fi on the W boards) | [`ports/rp2`](https://github.com/amir1387aht/MicroCS/tree/feat/file-streams-template-filter/ports/rp2) | complete firmware built with pico-sdk for `pico`, `pico2`, and `pico_w` / `pico2_w` with Wi-Fi |
+| Every **Zephyr** board (nRF52/53/54, NXP, STM32, SAM, RP2040, …) | [`ports/zephyr`](https://github.com/amir1387aht/MicroCS/tree/feat/file-streams-template-filter/ports/zephyr) | Zephyr 4.1 firmware built for `native_sim`, nRF52840 DK (UART + USB), Pico, Nucleo-F429ZI; the `native_sim` build is run (REPL, Studio protocol, LittleFS, jobs) |
+| Every 32-bit **Arduino** core (ESP32, RP2040, SAMD, nRF52, STM32duino, Teensy, UNO R4) | [`ports/arduino`](https://github.com/amir1387aht/MicroCS/tree/feat/file-streams-template-filter/ports/arduino) | every example compiled for ESP32, S3, C3, Pico, Pico 2, Nano 33 BLE |
+| Bare-metal Cortex-M0/M4/M33 reference firmware | [`ports/cortex-m`](https://github.com/amir1387aht/MicroCS/tree/feat/file-streams-template-filter/ports/cortex-m) | built and executed by `make cm-check` |
+| Linux / macOS host (CLI, REPL, simulator board + radio, real sockets / HTTP) | [`ports/unix`](https://github.com/amir1387aht/MicroCS/tree/feat/file-streams-template-filter/ports/unix) | full test suite |
+| Your chip | [`ports/template`](https://github.com/amir1387aht/MicroCS/tree/feat/file-streams-template-filter/ports/template) | fill in one table of function pointers |
 
 ## 🧩 Language at a glance
 
@@ -606,7 +606,7 @@ Full list: <a href="docs/LANGUAGE.md">LANGUAGE.md</a> · API: <a href="docs/STDL
 | Hard limits for scripts (time, steps, heap) | ✅ uncatchable budgets, abort from ISR | heap only | — |
 | Interrupt callbacks | queued, run in script context (may allocate) | hard IRQ (no allocation) or `micropython.schedule` | events |
 | Peripherals in the core API | GPIO, UART, I²C, SPI, ADC, DAC, PWM, Timer, I²S, QSPI, CAN, WDT, RTC | `machine`: similar set, varies by port | `System.Device.*` NuGet packages, varies by target |
-| Classic CAN | ✅ native TWAI / STM32 / Zephyr; external MCP2515 over SPI on other MCUs ([setup](https://github.com/amir1387aht/MicroCS/blob/main/docs/CAN.md)); no CAN FD payloads | port-specific | target-specific |
+| Classic CAN | ✅ native TWAI / STM32 / Zephyr; external MCP2515 over SPI on other MCUs ([setup](CAN-Bus)); no CAN FD payloads | port-specific | target-specific |
 | DMA / background transfers | ✅ `DmaBuffer`, `SPI.WriteAsync` … | port-specific | — |
 | Same output as the desktop runtime | byte-identical to .NET 8 on the test suite | differs from CPython in places | .NET subset |
 | Wi-Fi / networking | ✅ ESP32 family + Pico W / Pico 2 W; [features vary by port](Wi-Fi-and-Networking) (ESP-NOW and TLS are not available on every backend) | ✅ | ✅ |
@@ -636,7 +636,7 @@ nanoCLR on a PC), you keep your firmware and your toolchain, scripts cannot hang
 the device, and C# developers get a REPL on a $4 board. Where it does not (yet): heap use
 on small scripts, the breadth of board-specific radio support, a step debugger and the size of the ecosystem.
 Method, all numbers and caveats: [PERFORMANCE.md](Performance#microcs-vs-micropython-vs-net-nanoframework)
-· reproduce: [`bench/compare/`](https://github.com/amir1387aht/MicroCS/tree/main/bench/compare).
+· reproduce: [`bench/compare/`](https://github.com/amir1387aht/MicroCS/tree/feat/file-streams-template-filter/bench/compare).
 
 ## 🏗️ Architecture
 
@@ -671,7 +671,7 @@ The compiler (dashed) is optional: ship only the VM and load precompiled images 
 |---|---:|---:|---:|---:|---:|
 | **M0**, runtime only (no compiler) | 208.5 KB | 128 KB part | 8.0 KB | 2.96 M instr · 38.2 KB peak | — |
 | **M0**, `lowram` profile, 40 KB pool | 196.5 KB | 64 KB part | 5.1 KB | 2.90 M instr · 30.0 KB peak | — |
-| **M0**, [`examples/lowram`](https://github.com/amir1387aht/MicroCS/tree/main/examples/lowram) node, 32 KB pool | 157.2 KB | 48 KB part | 1.8 KB | 0.95 M instr · 13.8 KB peak | — |
+| **M0**, [`examples/lowram`](https://github.com/amir1387aht/MicroCS/tree/feat/file-streams-template-filter/examples/lowram) node, 32 KB pool | 157.2 KB | 48 KB part | 1.8 KB | 0.95 M instr · 13.8 KB peak | — |
 | **M0**, same node in **16 KB RAM** (`m0-16k`), 12 KB pool | 157.2 KB | 16 KB | 1.8 KB | 0.84 M instr · 11.0 KB peak | — |
 | **M0**, `min` profile in **64 KB flash / 16 KB RAM** (`m0-64k`) | **63.0 KB** | 16 KB | 1.8 KB | 0.96 M instr · 10.4 KB peak | — |
 | **M4F**, full | 253.1 KB | 192 KB part | 8.0 KB | 2.18 M instr | 3.73 M instr · 71.9 KB peak |
@@ -693,7 +693,7 @@ optimized with superinstructions, `-O0` = plain bytecode):
 > includes newlib + libm (~49 KB; the `min` build uses the built-in tiny printf and no libm)
 > and the optional modules. Method and raw data: [PERFORMANCE.md](Performance). For
 > 16–64 KB RAM parts see [LOW_RESOURCE.md](Small-MCUs) and the firmware in
-> [examples/lowram](https://github.com/amir1387aht/MicroCS/tree/main/examples/lowram).
+> [examples/lowram](https://github.com/amir1387aht/MicroCS/tree/feat/file-streams-template-filter/examples/lowram).
 
 ## 🚦 Status
 
@@ -712,7 +712,7 @@ optimized with superinstructions, `-O0` = plain bytecode):
 | ESP32 port | ✅ | CI: ESP-IDF build matrix for ESP32-family targets, including Wi-Fi and BLE configurations where the chip supports them |
 | Wi-Fi & networking (ESP32 family, Pico W / Pico 2 W, host sockets) | 🧪 | `t24_net` (simulated radio and loopback sockets), `tests/test_net.py` (HTTP against a local server), Studio templates, ESP-IDF and CYW43/lwIP firmware builds; [per-port capabilities](Wi-Fi-and-Networking) — reports from real boards welcome |
 | Bluetooth LE (ESP32, Pico W / Pico 2 W, Zephyr, ArduinoBLE) | 🧪 | `make ble-test`: simulated advertising, scanning, GATT client/server and security tests; CI builds NimBLE, BTstack, Zephyr and ArduinoBLE integrations; [roles and options vary by backend](Bluetooth-LE) |
-| Classic CAN (native + external MCP2515) | 🧪 | `make can-test`: API, timing, SPI/register model; [port setup and physical-test caveats](https://github.com/amir1387aht/MicroCS/blob/main/docs/CAN.md) |
+| Classic CAN (native + external MCP2515) | 🧪 | `make can-test`: API, timing, SPI/register model; [port setup and physical-test caveats](CAN-Bus) |
 | Power management (sleep, wake pins, deep sleep / shutdown) | 🧪 | `make power-test`: policy and SDK API tests; [supported modes and wake sources vary by port](Power-Management); physical wake and current-consumption testing still required |
 | Zephyr / Arduino ports | ✅ / 🧪 | CI: Zephyr 4.1 builds for 5 configurations + `native_sim` run; Arduino examples compiled for 6 boards — reports from real boards welcome |
 | Flash filesystems: TinyFS, LittleFS, YAFFS2 on internal flash, SPI NOR / SPI NAND drivers | 🧪 | `make test` (drivers, `make tinyfs-test`: TinyFS with a power cut at every flash operation), `make lfs-test`, `make yaffs-test` on simulated SPI chips with bad blocks and simulated STM32 / RP2 internal flash; CI builds the port examples with LittleFS (YAFFS2 on Pico 2, ESP32-S3, Zephyr; every STM32 board compiled with all three) and runs LittleFS / YAFFS2 on Zephyr `native_sim` |
@@ -777,14 +777,14 @@ first. The short version: `make check` must stay green, new language features ne
 whose output matches .NET (`tools/verify_dotnet.sh`), and docs must describe what the code does.
 
 Good places to start: [issues labelled *good first issue*](https://github.com/amir1387aht/MicroCS/labels/good%20first%20issue),
-a new [Studio template](https://github.com/amir1387aht/MicroCS/blob/main/tools/studio/templates/README.md), a [driver](Device-Drivers) for a sensor you own, or a
+a new [Studio template](Studio-Template-Authoring), a [driver](Device-Drivers) for a sensor you own, or a
 [port](Porting-and-Build-Systems) for your board. Questions and show-and-tell are welcome in the issues too.
 
 If MicroCS is useful to you, a ⭐ helps other people find it.
 
 ## 📄 License
 
-[MIT](https://github.com/amir1387aht/MicroCS/blob/main/LICENSE) © MicroCS contributors. LittleFS (BSD-3-Clause) and YAFFS2 (GPLv2 or
+[MIT](https://github.com/amir1387aht/MicroCS/blob/feat/file-streams-template-filter/LICENSE) © MicroCS contributors. LittleFS (BSD-3-Clause) and YAFFS2 (GPLv2 or
 commercial) are not bundled: builds use a copy you point at (`MICROCS_LITTLEFS_DIR` /
 `MICROCS_YAFFS2_DIR`) or download them only when asked (`-DMICROCS_FS_DOWNLOAD=ON`);
 `make lfs-test` / `make yaffs-test` download them for the tests.

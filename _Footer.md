@@ -1,1 +1,1 @@
-Generated from the [MicroCS repository](https://github.com/amir1387aht/MicroCS) - edit the files there, not in the wiki.
+Generated from the MicroCS repository ([source branch](https://github.com/amir1387aht/MicroCS/tree/feat/file-streams-template-filter) · [revision 19ec1c9](https://github.com/amir1387aht/MicroCS/commit/19ec1c957daf532dd2510c60f764f2c1c1ec0398)). Edit the source files, not the wiki.

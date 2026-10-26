@@ -43,7 +43,7 @@ make mcs-u8g2          # -> build/mcs_u8g2 (the CLI with U8g2 / U8x8)
 
 `--oled` attaches a simulated SSD1306 128×64 at I²C 0x3C to the simulated board and draws
 every frame it receives on the terminal (`--oled=sh1106`, `--oled=128x32`, `--oled=0x3D`,
-combined with commas). [examples/u8g2/](https://github.com/amir1387aht/MicroCS/tree/main/examples/u8g2) has hello, graphics,
+combined with commas). [examples/u8g2/](https://github.com/amir1387aht/MicroCS/tree/feat/file-streams-template-filter/examples/u8g2) has hello, graphics,
 page mode, fonts, U8x8 text, menus and a scrolling log; `make u8g2-test` runs the tests.
 
 **In MicroCS Studio:** *Templates* (`Alt+T`) → *U8g2 displays* has 20 ready-to-run scripts that
@@ -119,7 +119,7 @@ python3 tools/u8g2.py config --displays ssd1306_i2c_128x64_noname,st7920_s_128x6
 ```
 
 `config` checks the names and prints the lines for `mcs_user_config.h`, CMake, make and
-PlatformIO. In `mcs_user_config.h` (template: [config/mcs_user_config.h](https://github.com/amir1387aht/MicroCS/blob/main/config/mcs_user_config.h)):
+PlatformIO. In `mcs_user_config.h` (template: [config/mcs_user_config.h](https://github.com/amir1387aht/MicroCS/blob/feat/file-streams-template-filter/config/mcs_user_config.h)):
 
 ```c
 #define MCS_ENABLE_U8G2   1
@@ -297,8 +297,8 @@ MCS_U8G2_ADD_DISPLAY(st7920_s_128x64);                   /* needs u8g2.h in that
 
 Call them before the VM starts. The driver uses the port's HAL (`i2c_*`, `spi_*`, `gpio_*`,
 `delay`); `mcs_hal_spi_config()` sets the SPI mode and clock per display. Driver sources:
-[modules/drivers/mcs_drv_u8g2.c](https://github.com/amir1387aht/MicroCS/blob/main/modules/drivers/mcs_drv_u8g2.c); simulator:
-[modules/hal/mcs_hal_sim.c](https://github.com/amir1387aht/MicroCS/blob/main/modules/hal/mcs_hal_sim.c) (SSD1306 / SH1106 emulation).
+[modules/drivers/mcs_drv_u8g2.c](https://github.com/amir1387aht/MicroCS/blob/feat/file-streams-template-filter/modules/drivers/mcs_drv_u8g2.c); simulator:
+[modules/hal/mcs_hal_sim.c](https://github.com/amir1387aht/MicroCS/blob/feat/file-streams-template-filter/modules/hal/mcs_hal_sim.c) (SSD1306 / SH1106 emulation).
 
 u8g2 is © olikraus, BSD 2-clause licensed; its fonts have their own (free) licences,
 listed in the u8g2 repository.

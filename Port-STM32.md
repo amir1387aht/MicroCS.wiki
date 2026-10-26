@@ -22,7 +22,7 @@ Studio) and type C#. Pins, flash layout and how to rebuild: [`firmware/`](Port-S
    `include`, `ports/stm32`. (CMake projects: `set(MICROCS_PORT stm32)` +
    `add_subdirectory(MicroCS)` + `target_link_libraries(${CMAKE_PROJECT_NAME} microcs)`.
    Makefile projects: `include MicroCS/microcs.mk`.)
-3. Copy [`example_main.c`](https://github.com/amir1387aht/MicroCS/blob/main/ports/stm32/example_main.c) into `Core/Src/`, adjust the handle names and call
+3. Copy [`example_main.c`](https://github.com/amir1387aht/MicroCS/blob/feat/file-streams-template-filter/ports/stm32/example_main.c) into `Core/Src/`, adjust the handle names and call
    `microcs_main()` in `USER CODE BEGIN 2`.
 4. Flash, open the ST-LINK virtual COM port at 115200 and type C#.
 
@@ -58,7 +58,7 @@ Only peripherals whose `HAL_xxx_MODULE_ENABLED` is set in `stm32xxxx_hal_conf.h`
 | `LedStrip` | `ws2812` driver (`MCS_ENABLE_WS2812=0` / `-DMICROCS_WS2812=OFF` leaves it out; replace the backend with `mcs_driver_register`, e.g. SPI + DMA): WS2812 on any pin, SysTick-timed bit-bang with interrupts masked during `Show()` (~30 µs per LED); HCLK ≥ 24 MHz |
 | `Timer.Start` | timer update interrupt |
 | `QSPI` | `HAL_QSPI_Command` / `HAL_OSPI_Command` |
-| `CAN` | bxCAN or FDCAN (classic frames), requested bitrate from kernel clock, listen-only/loopback, accept-all filter, cleanup; [CAN setup](https://github.com/amir1387aht/MicroCS/blob/main/docs/CAN.md) |
+| `CAN` | bxCAN or FDCAN (classic frames), requested bitrate from kernel clock, listen-only/loopback, accept-all filter, cleanup; [CAN setup](CAN-Bus) |
 | `Hal.Micros` | DWT cycle counter (Cortex-M3+) or SysTick |
 | `Hal.UniqueId` | 96-bit UID |
 
@@ -76,7 +76,7 @@ when CubeMX does not.
 
 The free top of the chip's own flash holds `/boot.cs`, `/main.cs`, uploads and script files
 (LittleFS by default; YAFFS2, or the built-in TinyFS for just a few KB) — see
-[`example_main.c`](https://github.com/amir1387aht/MicroCS/blob/main/ports/stm32/example_main.c):
+[`example_main.c`](https://github.com/amir1387aht/MicroCS/blob/feat/file-streams-template-filter/ports/stm32/example_main.c):
 
 ```c
 static mcs_stm32_flash_t flash;
@@ -90,7 +90,7 @@ if (mcs_stm32_flash_init(&flash, 0, 0) == 0 &&                      // top quart
 * Every family: page flash (F0/F1/F3/G0/G4/L0/L1/L4/L5/U0/U5/C0/WB/WL, 2–8 KB pages), sector
   flash (F2/F4/F7: the region must lie in the uniform 128/256 KB top sectors, or — with an explicit
   address — in a run of equal small sectors such as the 16 KB sectors 1–3 when your linker script
-  keeps them free, see [`firmware/stm32.ld`](https://github.com/amir1387aht/MicroCS/blob/main/ports/stm32/firmware/stm32.ld); H5 8 KB, H7 128 KB).
+  keeps them free, see [`firmware/stm32.ld`](https://github.com/amir1387aht/MicroCS/blob/feat/file-streams-template-filter/ports/stm32/firmware/stm32.ld); H5 8 KB, H7 128 KB).
   The program unit (8/16/32-byte flash words with ECC) is honoured; L0/L1 erase to 0x00 and the
   driver stores inverted bytes. On STM32WB the region stays below the wireless stack.
 * Pass an address and size to pick the region yourself (e.g. reserve it in the linker script);
@@ -116,7 +116,7 @@ precompiled with `mcs -C`) 12–32 KB is enough for many applications; see
 ### Configuration per part (auto profile)
 With CMake (`MICROCS_PORT=stm32`) the `auto` profile is the default: the CMSIS device macro
 of your CubeMX project (`STM32F072xB`, `STM32G474xx`, …) selects the RAM/flash class from
-[`include/profiles/mcs_target_stm32.h`](https://github.com/amir1387aht/MicroCS/blob/main/include/profiles/mcs_target_stm32.h), and that
+[`include/profiles/mcs_target_stm32.h`](https://github.com/amir1387aht/MicroCS/blob/feat/file-streams-template-filter/include/profiles/mcs_target_stm32.h), and that
 picks the profile — `min` below 32 KB of RAM or 128 KB of flash (F070/F072/F103/G070/L073…),
 `tiny` on other 128 KB-flash parts, `lowram`, `mcu` or `embedded` as RAM grows, everything
 on H5/H7/U5/F7. The HAL classes stay enabled
@@ -159,7 +159,7 @@ Studio/recovery precautions. Unsupported modes throw; they do not fall back to d
 
 ## Rotary encoders
 
-[RotaryEncoder](https://github.com/amir1387aht/MicroCS/blob/main/docs/ENCODER.md) prefers CubeMX-bound TIM encoder mode,
+[RotaryEncoder](Rotary-Encoders) prefers CubeMX-bound TIM encoder mode,
 with software GPIO decoding only when no native backend supports the selected
 pins. `encoder.Backend` reports the actual selection. See the guide for pin
 bindings, resource ownership, setup and counter-service limits.

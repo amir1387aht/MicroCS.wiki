@@ -76,7 +76,7 @@ values in C with `mcs_pin/mcs_unpin`. Register tables must be `static const`.
 
 ## 6. Configuration and build profiles
 Compile-time options go into your project's `mcs_user_config.h` (copy
-[`config/mcs_user_config.h`](https://github.com/amir1387aht/MicroCS/blob/main/config/mcs_user_config.h), which lists every option with its
+[`config/mcs_user_config.h`](https://github.com/amir1387aht/MicroCS/blob/feat/file-streams-template-filter/config/mcs_user_config.h), which lists every option with its
 default) or onto the command line with `-D…`, which wins over the header. A profile selects
 a coherent set of `MCS_ENABLE_*` flags: `#define MCS_PROFILE MCS_PROFILE_MCU` in the header
 (or `lowram`, `tiny`, `min`, `embedded`, `linux`, `auto`), `-DMCS_PROFILE=MCS_PROFILE_MCU`, or
@@ -92,7 +92,7 @@ system and the exact precedence: [CONFIGURATION.md](Configuration).
 | `lowram` | 24–64 KB RAM | — | single floats (8-byte values), small limits, 4-byte pool alignment |
 | `tiny` | smallest flash | — | no float, no `Dictionary`, no modules |
 
-A complete small-RAM integration is in [examples/lowram/](https://github.com/amir1387aht/MicroCS/tree/main/examples/lowram).
+A complete small-RAM integration is in [examples/lowram/](https://github.com/amir1387aht/MicroCS/tree/feat/file-streams-template-filter/examples/lowram).
 
 ## 7. Interrupt callbacks and your main loop
 C# callbacks registered with `GPIO.OnChange`, `Timer.Start`, `UART.OnReceive`, `CAN.OnReceive`

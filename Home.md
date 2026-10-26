@@ -4,6 +4,8 @@ C# for microcontrollers: a compact C# compiler and VM that runs on ESP32, Raspbe
 
 **New here?** Pick the guide for your board below - each one goes from an empty folder to running C# on the chip, step by step. The reference pages explain every option.
 
+> **Development preview:** these docs come from `feat/file-streams-template-filter`, not `main`. Unmerged APIs may require preview firmware.
+
 ## Start here
 
 * [MicroCS](MicroCS)
@@ -28,6 +30,8 @@ C# for microcontrollers: a compact C# compiler and VM that runs on ESP32, Raspbe
 * [Hardware API](Hardware-API)
 * [Power Management](Power-Management)
 * [Bluetooth LE](Bluetooth-LE)
+* [CAN Bus](CAN-Bus)
+* [Rotary Encoders](Rotary-Encoders)
 * [Peripheral Configuration](Peripheral-Configuration)
 * [DMA](DMA)
 * [Device Drivers](Device-Drivers)
@@ -54,6 +58,7 @@ C# for microcontrollers: a compact C# compiler and VM that runs on ESP32, Raspbe
 * [JSON](JSON)
 * [Standalone Firmware](Standalone-Firmware)
 * [MicroCS Studio](MicroCS-Studio)
+* [Studio Template Authoring](Studio-Template-Authoring)
 * [Examples](Examples)
 
 ## Embedding and tuning
@@ -61,7 +66,10 @@ C# for microcontrollers: a compact C# compiler and VM that runs on ESP32, Raspbe
 * [Embedding](Embedding)
 * [Configuration](Configuration)
 * [Small MCUs](Small-MCUs)
+* [Memory Budgets](Memory-Budgets)
+* [Low RAM Firmware Example](Low-RAM-Firmware-Example)
 * [Performance](Performance)
+* [Runtime Benchmark Comparison](Runtime-Benchmark-Comparison)
 
 ## Internals
 
@@ -69,10 +77,15 @@ C# for microcontrollers: a compact C# compiler and VM that runs on ESP32, Raspbe
 * [Bytecode](Bytecode)
 * [Security](Security)
 * [Testing](Testing)
+* [Repeat Upload OLED Regression](Repeat-Upload-OLED-Regression)
 
 ## Project
 
 * [Changelog](Changelog)
 * [Contributing](Contributing)
+* [Code of Conduct](Code-of-Conduct)
+* [Security Policy](Security-Policy)
+* [Pull Request Template](Pull-Request-Template)
+* [Wiki Publishing](Wiki-Publishing)
 
-These pages are generated from the Markdown files in the [repository](https://github.com/amir1387aht/MicroCS) (`docs/`, `docs/guides/`, `ports/*/README.md`); edit them there - changes to the wiki itself are overwritten on the next push to `main`.
+These pages are generated from the Markdown files in the [repository](https://github.com/amir1387aht/MicroCS) (`docs/`, `docs/guides/`, `ports/*/README.md`); edit them there - changes to the wiki itself are overwritten on the next push to `feat/file-streams-template-filter`.

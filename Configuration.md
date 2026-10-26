@@ -5,12 +5,12 @@ Every MicroCS feature and limit is a compile-time `MCS_*` option. You can set th
 build system (CMake, menuconfig, Kconfig, Make), or pick a ready-made **profile**. All of
 these can be combined.
 
-Defaults live in [`include/mcs_config.h`](https://github.com/amir1387aht/MicroCS/blob/main/include/mcs_config.h) and in the module
+Defaults live in [`include/mcs_config.h`](https://github.com/amir1387aht/MicroCS/blob/feat/file-streams-template-filter/include/mcs_config.h) and in the module
 headers. Do not edit those files: put your choices in your own project instead.
 
 ## 1. The project config header
 
-Copy the template [`config/mcs_user_config.h`](https://github.com/amir1387aht/MicroCS/blob/main/config/mcs_user_config.h) into your
+Copy the template [`config/mcs_user_config.h`](https://github.com/amir1387aht/MicroCS/blob/feat/file-streams-template-filter/config/mcs_user_config.h) into your
 project and keep the name `mcs_user_config.h` — that enables it. It already holds **every
 option set to its default value** (the full profile), with a one-line description, grouped
 by area: profile and target, numbers, compiler and bytecode, standard library, C library,
@@ -103,7 +103,7 @@ you want the header to provide a value that a build may override with `-D`, wrap
 #endif
 ```
 
-([`examples/lowram/mcs_user_config.h`](https://github.com/amir1387aht/MicroCS/blob/main/examples/lowram/mcs_user_config.h) does this, so
+([`examples/lowram/mcs_user_config.h`](https://github.com/amir1387aht/MicroCS/blob/feat/file-streams-template-filter/examples/lowram/mcs_user_config.h) does this, so
 the Cortex-M build can reuse it with another profile.)
 
 The older way of selecting a profile, `-DMCS_USER_CONFIG_FILE='"profiles/mcs_profile_lowram.h"'`,
@@ -112,7 +112,7 @@ also still works.
 ## 3. Profiles
 
 A profile is a coherent set of defaults for a class of targets
-([`include/profiles/`](https://github.com/amir1387aht/MicroCS/tree/main/include/profiles), measured in [Small MCUs](Small-MCUs)):
+([`include/profiles/`](https://github.com/amir1387aht/MicroCS/tree/feat/file-streams-template-filter/include/profiles), measured in [Small MCUs](Small-MCUs)):
 
 | `MCS_PROFILE` | For | Name in CMake / Make / Kconfig |
 |---|---|---|
@@ -150,7 +150,7 @@ changed per VM — see [Embedding](Embedding#1-create-a-vm).
 - `make test` builds the library with `tests/c/config/mcs_user_config.h` found
   automatically, named with `MCS_USER_CONFIG_FILE`, forced with `MCS_USER_CONFIG=1` and
   skipped with `MCS_USER_CONFIG=0`, and checks the precedence in
-  [`tests/c/test_config.c`](https://github.com/amir1387aht/MicroCS/blob/main/tests/c/test_config.c); CI repeats it through CMake
+  [`tests/c/test_config.c`](https://github.com/amir1387aht/MicroCS/blob/feat/file-streams-template-filter/tests/c/test_config.c); CI repeats it through CMake
   (`cmake -S tests/c/config -B build/cfg`).
 - `make test` runs `tools/gen_config.py --check`: the template lists every option, and its
   values equal the defaults of `include/mcs_config.h`; it also generates the header for
@@ -159,3 +159,14 @@ changed per VM — see [Embedding](Embedding#1-create-a-vm).
   generated profile header, `-Werror`.
 - In your own build, a `#if`/`#error` against the option in any source file shows what the
   compiler sees, e.g. `#if MCS_ENABLE_COMPILER` … `#error "compiler on"`.
+
+## Filesystem streaming feature
+
+`MCS_ENABLE_FILE_STREAMS` follows `MCS_ENABLE_FS` by default. Set it to `0` to omit
+`FileStream`, stream-opening `File` helpers and the related native backend callbacks
+on flash-constrained builds; existing whole-file `File` APIs remain available.
+ESP-IDF exposes **MicroCS > FileStream** (`CONFIG_MICROCS_FILE_STREAMS`); ordinary
+CMake exposes `MICROCS_FILE_STREAMS` (default `ON`). This adds no background work.
+Use `Hal.Has("Filesystem.Streams")` before relying on it in a portable script.
+See [chunked filesystem I/O](Filesystem#chunked-io-filestream) for API limits,
+backend capabilities and a reusable 50-byte buffer example.

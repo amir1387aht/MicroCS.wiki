@@ -25,8 +25,8 @@ every other switch below goes into the same header or onto the command line
 | ≥ 256 KB RAM | default | everything, 64-bit `long` optional |
 | 96–256 KB RAM | `profiles/mcs_profile_embedded.h` | compile scripts on the device, REPL, shell, filesystem |
 | 64–96 KB RAM | `profiles/mcs_profile_mcu.h` | precompiled images only, all modules |
-| 32–64 KB RAM | `profiles/mcs_profile_lowram.h` + `mcs_exec_image_xip()` + a reduced `cfg.stdlib` | see [the example](https://github.com/amir1387aht/MicroCS/tree/main/examples/lowram) |
-| 16–32 KB RAM, ≥ 128 KB flash | lowram or tiny + a 12 KB pool | the [`examples/lowram`](https://github.com/amir1387aht/MicroCS/tree/main/examples/lowram) node runs in 16 KB (`m0-16k`) |
+| 32–64 KB RAM | `profiles/mcs_profile_lowram.h` + `mcs_exec_image_xip()` + a reduced `cfg.stdlib` | see [the example](https://github.com/amir1387aht/MicroCS/tree/feat/file-streams-template-filter/examples/lowram) |
+| 16–32 KB RAM, ≥ 128 KB flash | lowram or tiny + a 12 KB pool | the [`examples/lowram`](https://github.com/amir1387aht/MicroCS/tree/feat/file-streams-template-filter/examples/lowram) node runs in 16 KB (`m0-16k`) |
 | **16 KB RAM, 64 KB flash** | `profiles/mcs_profile_min.h` | reduced stdlib, tiny printf, no libm — whole firmware 63.0 KB (`m0-64k`; superinstructions, inline caches and computed goto off, runs `-O0` images) |
 | < 16 KB RAM or < 64 KB flash | not supported | the auto profile and the STM32 device table stop the build (`MCS_ALLOW_SMALL_TARGET=1` to try anyway) |
 
@@ -79,7 +79,7 @@ top-level statements. Only `app.cs` needs to be listed as the startup job.
 |---|---:|---:|---:|---|---:|
 | `m0-runtime` — default config, no compiler, all modules, full stdlib, double floats | 197.6 KB | 128 KB | 7.8 KB | `demo.cs` image, 4.54 M instr | 38.0 KB of 100 KB |
 | `m0-lowram` — lowram profile, all modules, full stdlib | 185.7 KB | 64 KB | 5.0 KB | `demo.cs` image, 4.49 M instr | 30.0 KB of 40 KB |
-| `m0-node` = [`examples/lowram`](https://github.com/amir1387aht/MicroCS/tree/main/examples/lowram) — lowram profile, no FS/HAL/scheduler, `MCS_LIB_CORE \| MCS_LIB_COLLECTIONS` | 146.7 KB | 48 KB | 1.7 KB | 24 `Node.Tick()` calls, 1.04 M instr | 14.3 KB of 32 KB |
+| `m0-node` = [`examples/lowram`](https://github.com/amir1387aht/MicroCS/tree/feat/file-streams-template-filter/examples/lowram) — lowram profile, no FS/HAL/scheduler, `MCS_LIB_CORE \| MCS_LIB_COLLECTIONS` | 146.7 KB | 48 KB | 1.7 KB | 24 `Node.Tick()` calls, 1.04 M instr | 14.3 KB of 32 KB |
 | `m0-16k` — the same node firmware in a **16 KB** part (12 KB pool, 2 KB C stack) | 146.7 KB | 16 KB | 1.7 KB | same, 1.03 M instr, 12 collections | 11.2 KB of 12 KB |
 | `m0-64k` — `min` profile, **64 KB flash / 16 KB RAM** | **63.0 KB** | 16 KB | 1.8 KB | same, 0.96 M instr, 4 collections | 10.4 KB of 12 KB |
 
@@ -227,9 +227,9 @@ profile (core objects, Cortex-M0):
 | `MCS_ENABLE_FORMAT` | `string.Format` / interpolation format specifiers | ~0 without float |
 
 The firmware itself must avoid pulling in what the profile saves: no `printf` (use
-`cfg.write_fn` and your own number printing, as [`examples/lowram/lowram_firmware.c`](https://github.com/amir1387aht/MicroCS/blob/main/examples/lowram/lowram_firmware.c)
+`cfg.write_fn` and your own number printing, as [`examples/lowram/lowram_firmware.c`](https://github.com/amir1387aht/MicroCS/blob/feat/file-streams-template-filter/examples/lowram/lowram_firmware.c)
 does with `NODE_PUTS`), no float formatting, and link with `-Wl,--gc-sections`
-newlib-nano (see the `m0-64k` rule in [`ports/cortex-m/Makefile`](https://github.com/amir1387aht/MicroCS/blob/main/ports/cortex-m/Makefile)).
+newlib-nano (see the `m0-64k` rule in [`ports/cortex-m/Makefile`](https://github.com/amir1387aht/MicroCS/blob/feat/file-streams-template-filter/ports/cortex-m/Makefile)).
 
 `MCS_ENABLE_DISASM`, `MCS_ENABLE_BYTECODE_SAVE`, `MCS_COMPUTED_GOTO`, `MCS_FIELD_CACHE` and the
 module flags (`MCS_ENABLE_FS`, `MCS_ENABLE_HAL`, `MCS_ENABLE_SCHED`, `MCS_ENABLE_SHELL`,
@@ -265,7 +265,7 @@ or, with any build system, in `mcs_user_config.h`:
 
 Sources, in order: `MCS_TARGET_RAM_KB`/`MCS_TARGET_FLASH_KB` (CMake `MICROCS_RAM_KB`/
 `MICROCS_FLASH_KB`), Zephyr `CONFIG_SRAM_SIZE`/`CONFIG_FLASH_SIZE`, the STM32 CMSIS device
-macro ([`mcs_target_stm32.h`](https://github.com/amir1387aht/MicroCS/blob/main/include/profiles/mcs_target_stm32.h)), RP2040/RP2350,
+macro ([`mcs_target_stm32.h`](https://github.com/amir1387aht/MicroCS/blob/feat/file-streams-template-filter/include/profiles/mcs_target_stm32.h)), RP2040/RP2350,
 nRF52, SAMD21/51. Board ports (`MCS_PORT_HAL=1`, set by CMake for `MICROCS_PORT` and by
 Zephyr) keep the HAL classes when the flash is 128 KB or more. A device macro below 16 KB
 RAM / 64 KB flash (STM32F030x6, F031, G031, L031, …) stops the build with an `#error`.
@@ -274,7 +274,7 @@ embedded).
 
 ### 9. Write scripts that keep the live set small
 * Reuse objects and arrays in loops (see the `Ring` buffer in
-  [`examples/lowram/node.cs`](https://github.com/amir1387aht/MicroCS/blob/main/examples/lowram/node.cs)); every `new` and every string
+  [`examples/lowram/node.cs`](https://github.com/amir1387aht/MicroCS/blob/feat/file-streams-template-filter/examples/lowram/node.cs)); every `new` and every string
   concatenation allocates.
 * All strings are interned: building many distinct temporary strings churns the intern table.
 * `Dictionary`/`HashSet` cost per entry (1.3, 64-bit host): an index slot of 1, 2 or 4 bytes

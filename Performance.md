@@ -71,7 +71,7 @@ same on any build; `MCS_FIELD_CACHE=0` saves another ~1 KB.
 
 The `bench/mcu/` scripts (and the three host scripts) ported idiomatically to Python, to
 nanoFramework C# and to plain C, same output everywhere. Sources, build scripts and exact
-configurations: [`bench/compare/`](https://github.com/amir1387aht/MicroCS/tree/main/bench/compare). MicroPython **1.26.0**, nanoFramework
+configurations: [`bench/compare/`](https://github.com/amir1387aht/MicroCS/tree/feat/file-streams-template-filter/bench/compare). MicroPython **1.26.0**, nanoFramework
 **nanoCLR 1.1.311** with `mscorlib` 1.17.12, MicroCS **1.6.0**, GCC 13.2.1 (C, `-Os` on
 Cortex-M); emulator and PC numbers measured in one session on the same machine.
 
@@ -85,7 +85,7 @@ the script, same board for both:
 | `fib(18)` | **30 ms** | 98 ms | 3.3× |
 
 The ratio matches the emulated Cortex-M4F one for `fib` (3.7×). Measured by the project
-author; more workloads on silicon are welcome — see [`bench/compare/`](https://github.com/amir1387aht/MicroCS/tree/main/bench/compare).
+author; more workloads on silicon are welcome — see [`bench/compare/`](https://github.com/amir1387aht/MicroCS/tree/feat/file-streams-template-filter/bench/compare).
 
 ### Cortex-M (emulated) — MicroCS vs MicroPython
 
@@ -129,7 +129,7 @@ stdlib, newlib) are 170 KB (MicroCS, incl. the fs/hal modules) and 166 KB (Micro
 
 ### Bare-metal C — the ceiling
 
-What an interpreter costs: [`c/cbench.c`](https://github.com/amir1387aht/MicroCS/blob/main/bench/compare/c/cbench.c) does the same work in
+What an interpreter costs: [`c/cbench.c`](https://github.com/amir1387aht/MicroCS/blob/feat/file-streams-template-filter/bench/compare/c/cbench.c) does the same work in
 C (heap objects in a growable array for `objects`, `snprintf` for the output) on the same
 emulated boards, flags (`-Os`) and newlib. C has no load step; MicroCS and MicroPython counts
 also include interpreter init + image/`.mpy` load.
