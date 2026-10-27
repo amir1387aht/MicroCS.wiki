@@ -71,7 +71,7 @@ Jobs, timers and interrupt callbacks keep running while the REPL waits for input
 ## 3. The REPL
 
 ```text
-MicroCS 1.17.0 C# REPL. .help for commands, Ctrl-E paste mode, Ctrl-A machine mode.
+MicroCS 1.18.0 C# REPL. .help for commands, Ctrl-E paste mode, Ctrl-A machine mode.
 > var adc = ADC.ReadMillivolts(0);
 > adc
 1650
@@ -251,7 +251,7 @@ Dark (Light via the theme button).
   features. *Add* opens one as a new file, *Insert at cursor* pastes it into the current one.
   Search matches every word in names, descriptions and code, *Recent* keeps the last ones used,
   the preview shows tags (*Wi-Fi*, *OLED*, *jobs* …) and links the source file. The templates are
-  plain files in [`tools/studio/templates/`](https://github.com/amir1387aht/MicroCS/blob/main/tools/studio/templates/README.md), one folder per
+  plain files in [`tools/studio/templates/`](Studio-Template-Authoring), one folder per
   category; CI compiles and runs each one on the simulated board (`tests/studio/test_templates.js`).
 * **Console** — the C# REPL (variables survive between lines and file operations; `↑`/`↓`
   history, `Shift+Enter` for multi-line input) or raw shell commands (`jobs`, `cat`, `help` …).

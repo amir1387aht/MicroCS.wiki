@@ -76,9 +76,10 @@ to save ~12 KB of flash; `List<T>` methods such as `Find`, `ForEach`, `Exists`, 
 
 | Type | Kind | Properties | Methods | Notes |
 |---|---|---|---|---|
-| **File** | static | — | `ReadAllText(·)` `WriteAllText(·, ·)` `AppendAllText(·, ·)` `ReadAllLines(·)` `WriteAllLines(·, ·)` `AppendAllLines(·, ·)` `ReadAllBytes(·)` `WriteAllBytes(·, ·)` `Exists(·)` `Delete(·)` `Copy(…)` `Move(·, ·)` `GetLength(·)` | `mcs_fs_open_lib` |
+| **File** | static | — | `OpenRead(·)` `OpenWrite(·)` `Open(…)` `Create(·)` `ReadAllText(·)` `WriteAllText(·, ·)` `AppendAllText(·, ·)` `ReadAllLines(·)` `WriteAllLines(·, ·)` `AppendAllLines(·, ·)` `ReadAllBytes(·)` `WriteAllBytes(·, ·)` `Exists(·)` `Delete(·)` `Copy(…)` `Move(·, ·)` `GetLength(·)` | `mcs_fs_open_lib` |
 | **Directory** | static | — | `Exists(·)` `CreateDirectory(·)` `GetFiles(·)` `GetDirectories(·)` `GetFileSystemEntries(·)` `Delete(…)` `GetCurrentDirectory()` |  |
 | **Path** | static | — | `Combine(…)` `GetFileName(·)` `GetExtension(·)` `GetFileNameWithoutExtension(·)` `GetDirectoryName(·)` `GetFullPath(·)` |  |
+| **FileStream** | instance | `Position` `Length` `CanRead` `CanWrite` `CanSeek` | `Read(·, ·, ·)` `Write(·, ·, ·)` `ReadByte()` `WriteByte(·)` `Seek(·, ·)` `Flush()` `Close()` `Dispose()` | `new FileStream(path, mode[, access])`; [chunked I/O](Filesystem#chunked-io-filestream) |
 | **DriveInfo** | instance | `Name` `TotalSize` `TotalFreeSpace` `AvailableFreeSpace` `DriveFormat` `IsReady` | `ToString()` | `new DriveInfo(path)`; size of the mount holding `path` |
 | **DriveInfo** | static | — | `GetDrives()` |  |
 
@@ -89,7 +90,7 @@ to save ~12 KB of flash; `List<T>` methods such as `Find`, `ForEach`, `Exists`, 
 | **Power** | static | `WakePin` `WakeHigh` | `Sleep(·)` `SetWakePin(·, ·)` `ClearWakePin()` `LightSleep(…)` `DeepSleep(…)` `Shutdown()` | capability-gated hardware modes; [power management](Power-Management) |
 | **Hal** | static | `Board` `Micros` `UniqueId` `CpuHz` `DroppedEvents` | `Has(·)` `Poll()` `Run(…)` `DelayMicroseconds(·)` `Reset()` `OnEvent(·, ·)` `Post(…)` `Options(…)` | consts `Board`, `ApiVersion` |
 | **GPIO** | static | — | `Configure(·, ·)` `Mode(·, ·)` `Write(·, ·)` `Read(·)` `Toggle(·)` `Pin(·)` `OnChange(·, ·, ·)` `Off(·)` `PulseIn(…)` | consts `Input Output InputPullUp InputPullDown OpenDrain Analog Rising Falling Both`, `PullDefault PullNone PullUp PullDown PullBoth`, `SpeedDefault SpeedLow SpeedMedium SpeedHigh SpeedVeryHigh`; `Configure(pin, GpioConfig)` ([settings](Peripheral-Configuration)) |
-| **RotaryEncoder** | instance | `Backend` `Position` `ButtonPressed` | `Reset(…)` `Dispose()` | `new RotaryEncoder(a, b[, steps = 4, button = -1, reverse = false])`; [quadrature encoders](https://github.com/amir1387aht/MicroCS/blob/main/docs/ENCODER.md) |
+| **RotaryEncoder** | instance | `Backend` `Position` `ButtonPressed` | `Reset(…)` `Dispose()` | `new RotaryEncoder(a, b[, steps = 4, button = -1, reverse = false])`; [quadrature encoders](Rotary-Encoders) |
 | **Pin** | instance | `Value` `Number` | `Write(·)` `Read()` `Toggle()` `High()` `Low()` `SetMode(·)` `OnChange(·, ·)` `Configure(·)` | `new Pin(pin[, mode or GpioConfig])`; pin = number or name (`"PA5"`, `"GPIO21"`, `"LED"`) |
 | **UART** | static | — | `Open(…)` `Close(·)` `Write(·, ·)` `WriteLine(…)` `Read(…)` `ReadString(…)` `ReadLine(…)` `Available(·)` `OnReceive(·, ·)` `WriteAsync(·, ·)` `ReadAsync(·, ·)` | consts `ParityNone ParityOdd ParityEven` |
 | **I2C** | static | — | `Open(…)` `Write(·, ·, ·)` `Read(·, ·, ·)` `WriteRead(·, ·, ·, ·)` `ReadRegister(·, ·, ·)` `ReadRegisters(·, ·, ·, ·)` `WriteRegister(·, ·, ·, ·)` `Scan(·)` `WriteAsync(·, ·, ·)` `ReadAsync(·, ·, ·)` `WriteReadAsync(·, ·, ·, ·)` |  |
@@ -102,8 +103,8 @@ to save ~12 KB of flash; `List<T>` methods such as `Find`, `ForEach`, `Exists`, 
 | **Timer** | static | — | `Start(·, ·, ·)` `Once(·, ·, ·)` `Stop(·)` | periods in microseconds |
 | **I2S** | static | — | `Open(…)` `Write(…)` `Read(…)` `WriteSamples(…)` `ReadSamples(…)` `Close(·)` | consts `Tx Rx Duplex` |
 | **QSPI** | static | — | `Open(…)` `Command(…)` `Read(…)` `Write(…)` `Transfer(·, ·, ·, ·, ·, ·, ·, ·, ·)` `ReadAsync(…)` `WriteAsync(…)` | address `-1` = no address phase |
-| **CanConfig** | instance | `Bitrate` `Tx` `Rx` `Mode` | `Set(·, ·)` `Get(·)` `Reset()` `ToString()` | native CAN settings; [CAN](https://github.com/amir1387aht/MicroCS/blob/main/docs/CAN.md) |
-| **CAN** | static | — | `Open(…)` `OpenMcp2515(…)` `Close(·)` `Send(…)` `Receive(…)` `OnReceive(·, ·)` | classic CAN / MCP2515; [setup and support](https://github.com/amir1387aht/MicroCS/blob/main/docs/CAN.md) |
+| **CanConfig** | instance | `Bitrate` `Tx` `Rx` `Mode` | `Set(·, ·)` `Get(·)` `Reset()` `ToString()` | native CAN settings; [CAN](CAN-Bus) |
+| **CAN** | static | — | `Open(…)` `OpenMcp2515(…)` `Close(·)` `Send(…)` `Receive(…)` `OnReceive(·, ·)` | classic CAN / MCP2515; [setup and support](CAN-Bus) |
 | **CanFrame** | instance | `Id` `Extended` `Remote` `Length` `Data` | `ToString()` | `new CanFrame(id, data[, extended[, remote]])` |
 | **Watchdog** | static | — | `Start(·)` `Feed()` |  |
 | **RTC** | static | `Now` | `Set(·)` | Unix seconds |
@@ -203,4 +204,7 @@ Enums: `StringSplitOptions` (`None`, `RemoveEmptyEntries`, `TrimEntries`), `Stri
 `IndexOf` `LastIndexOf` `Contains` `StartsWith` `EndsWith` `Replace` `Equals` and `string.Equals` / `string.Compare`;
 its values are tagged ints, so `IndexOf(s, StringComparison.Ordinal)` is never taken for a start index.
 
-_1440 members in 118 tables._
+File enums: `FileMode` (`CreateNew`, `Create`, `Open`, `OpenOrCreate`, `Truncate`, `Append`),
+`FileAccess` (`Read`, `Write`, `ReadWrite`), `SeekOrigin` (`Begin`, `Current`, `End`).
+
+_1457 members in 119 tables._

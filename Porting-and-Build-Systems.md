@@ -78,7 +78,7 @@ port, `arduino` → Arduino port, `stm32cube` → STM32 port, `zephyr` → Zephy
 
 ### Arduino IDE
 ```sh
-python3 tools/make_arduino.py          # → dist/arduino/MicroCS/ and dist/arduino/MicroCS-1.17.0.zip
+python3 tools/make_arduino.py          # → dist/arduino/MicroCS/ and dist/arduino/MicroCS-1.18.0.zip
 ```
 Sketch → Include Library → Add .ZIP Library, then open *File → Examples → MicroCS*.
 The Arduino IDE has no per-library `-D` flags, so options live in the packaged
@@ -210,11 +210,11 @@ Native controllers can provide `can_configure` and `can_close` in addition to
 `can_send` / `can_recv`; older `can_open` remains supported for simple settings.
 The library polls receive subscriptions and slices waits into nonblocking SDK
 calls. SPI/GPIO ports can instead use the portable MCP2515 driver without a native
-CAN peripheral. See [CAN port contract and setup](https://github.com/amir1387aht/MicroCS/blob/main/docs/CAN.md#firmware-integration-and-validation).
+CAN peripheral. See [CAN port contract and setup](CAN-Bus#firmware-integration-and-validation).
 
 ## Rotary encoders (HAL API v6)
 
-[Native encoder backends](https://github.com/amir1387aht/MicroCS/blob/main/docs/ENCODER.md#build-and-custom-hal-backends) provide
+[Native encoder backends](Rotary-Encoders#build-and-custom-hal-backends) provide
 `encoder_open/read/close`: the API tries hardware first and falls back only on
 `ENOTSUP`, never on busy/allocation/configuration errors. PCNT, TIM encoder and
 PIO backends do not decode GPIO edges on the CPU. For fallback, GPIO producers
@@ -228,5 +228,5 @@ ports without supplying memory addresses. For bare-metal ports without malloc,
 keep the static buffer or provide `cfg.heap_provider` with safe platform
 acquire/release callbacks. Drivers must not use VM allocations from those
 callbacks. The default provider does not know platform-native reserves; ESP32
-uses a capability/reserve-aware provider. See [memory](https://github.com/amir1387aht/MicroCS/blob/main/docs/MEMORY.md#automatic-bounded-regions-all-ports)
+uses a capability/reserve-aware provider. See [memory](Memory-Budgets#automatic-bounded-regions-all-ports)
 for ownership, synchronization, trimming, contiguous-object limits and accounting.

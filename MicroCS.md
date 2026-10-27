@@ -10,7 +10,7 @@
 [![CI](https://github.com/amir1387aht/MicroCS/actions/workflows/ci.yml/badge.svg)](https://github.com/amir1387aht/MicroCS/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-8b5cf6?style=flat-square)](https://github.com/amir1387aht/MicroCS/blob/main/LICENSE)
 [![C99](https://img.shields.io/badge/C-C99%20·%20zero%20deps-06b6d4?style=flat-square&logo=c)](Porting-and-Build-Systems)
-[![Version](https://img.shields.io/badge/version-1.17.0-8b5cf6?style=flat-square)](Changelog)
+[![Version](https://img.shields.io/badge/version-1.18.0-8b5cf6?style=flat-square)](Changelog)
 [![Tests](https://img.shields.io/badge/tests-79%20script%20runs%20·%20242%20unit%20·%20protocol%20·%20network-22c55e?style=flat-square)](Testing)
 [![.NET parity](https://img.shields.io/badge/.NET%208-byte--identical%20output-512bd4?style=flat-square&logo=dotnet)](https://github.com/amir1387aht/MicroCS/blob/main/tools/verify_dotnet.sh)
 [![Ports](https://img.shields.io/badge/ports-STM32%20·%20ESP32%20·%20RP2040%2FRP2350%20·%20Zephyr%20·%20Arduino-f59e0b?style=flat-square)](Porting-and-Build-Systems)
@@ -123,7 +123,7 @@ starts in 1.7–8 KB of heap; bytecode can run straight from flash.
 <td width="33%" valign="top">
 
 ### 🔌 Built for devices
-Hardware-first [A/B rotary encoders](https://github.com/amir1387aht/MicroCS/blob/main/docs/ENCODER.md) (`RotaryEncoder`, optional push button),
+Hardware-first [A/B rotary encoders](Rotary-Encoders) (`RotaryEncoder`, optional push button),
 14 peripheral classes, pluggable device drivers (built in: WS2812 `LedStrip` on any pin and hobby `Servo`s on any PWM channel — both optional; opt-in: `U8g2` / `U8x8` for 360+ OLED / LCD displays on [u8g2](U8g2-Displays)), full peripheral settings (pins, pulls, drive, filters — `new SpiConfig { Sck = 6, Dma = true }`), [DMA transfers in the background](DMA) (`SPI.WriteAsync`, `DmaBuffer`), interrupt callbacks, a virtual filesystem (RAM, POSIX, the built-in TinyFS for a few KB of internal flash, LittleFS and
 YAFFS2 on internal flash or SPI NOR/NAND), a job scheduler, a REPL and a script-upload protocol for over-the-wire updates. [Wi-Fi and networking](Wi-Fi-and-Networking) on the ESP32 family and Pico W / Pico 2 W: station, soft AP, TCP/UDP, HTTP, web servers, WebSocket, NTP, mDNS and `Json`; ESP-NOW and HTTPS/TLS are ESP32-specific, and other features vary by backend. [Bluetooth LE](Bluetooth-LE) on ESP32 (NimBLE), Pico W / Pico 2 W (BTstack), Zephyr and ArduinoBLE (opt-in for custom builds; enabled in BLE-capable ESP32 release images): beacons, scanning, GATT server and client, pairing, `BleUart`. Optional [real OS threads](Threads) on FreeRTOS, Zephyr or POSIX: `Thread.RunOn(1, …)` puts C# on the second core of an ESP32 or RP2040.
 
@@ -259,7 +259,7 @@ int main(void) {
 Flash it, open a serial terminal and type C#:
 
 ```text
-MicroCS 1.17.0 C# REPL. .help for commands, Ctrl-E paste mode, Ctrl-A machine mode.
+MicroCS 1.18.0 C# REPL. .help for commands, Ctrl-E paste mode, Ctrl-A machine mode.
 > var led = new Pin("LED", GPIO.Output);
 > led.Toggle();
 > led.Value
@@ -379,7 +379,7 @@ Native SDK/driver allocations, RTOS task stacks and other firmware memory still 
 own headroom. For a small application pool, prefer a flash filesystem over RAMFS, which
 consumes the pool too.
 
-See [Memory budgets and Studio reports](https://github.com/amir1387aht/MicroCS/blob/main/docs/MEMORY.md) for the exact counters,
+See [Memory budgets and Studio reports](Memory-Budgets) for the exact counters,
 40 KiB configuration and test scope, and [Low-resource targets](Small-MCUs)
 for profile-specific trade-offs and precompiled images.
 
@@ -518,7 +518,7 @@ integrations:
 | **pico-sdk** | `add_subdirectory(MicroCS)` with `MICROCS_PORT=rp2` | links the right `hardware_*` libraries |
 | **Zephyr** | `west init -m …/MicroCS --mf ports/zephyr/west.yml`, or add as a module + `CONFIG_MICROCS=y` | devicetree aliases select the devices |
 | **PlatformIO** | `lib_deps = https://github.com/amir1387aht/MicroCS` | `library.json` picks the port from the framework |
-| **Arduino IDE** | `python3 tools/make_arduino.py` → install `dist/arduino/MicroCS-1.17.0.zip` | `#include <MicroCS.h>` |
+| **Arduino IDE** | `python3 tools/make_arduino.py` → install `dist/arduino/MicroCS-1.18.0.zip` | `#include <MicroCS.h>` |
 | Keil / IAR / SEGGER / others | add the `.c` files; nothing else needed | no compiler extensions required |
 
 When MicroCS lives inside your SDK project it uses **your SDK's own headers and drivers**
@@ -606,7 +606,7 @@ Full list: <a href="docs/LANGUAGE.md">LANGUAGE.md</a> · API: <a href="docs/STDL
 | Hard limits for scripts (time, steps, heap) | ✅ uncatchable budgets, abort from ISR | heap only | — |
 | Interrupt callbacks | queued, run in script context (may allocate) | hard IRQ (no allocation) or `micropython.schedule` | events |
 | Peripherals in the core API | GPIO, UART, I²C, SPI, ADC, DAC, PWM, Timer, I²S, QSPI, CAN, WDT, RTC | `machine`: similar set, varies by port | `System.Device.*` NuGet packages, varies by target |
-| Classic CAN | ✅ native TWAI / STM32 / Zephyr; external MCP2515 over SPI on other MCUs ([setup](https://github.com/amir1387aht/MicroCS/blob/main/docs/CAN.md)); no CAN FD payloads | port-specific | target-specific |
+| Classic CAN | ✅ native TWAI / STM32 / Zephyr; external MCP2515 over SPI on other MCUs ([setup](CAN-Bus)); no CAN FD payloads | port-specific | target-specific |
 | DMA / background transfers | ✅ `DmaBuffer`, `SPI.WriteAsync` … | port-specific | — |
 | Same output as the desktop runtime | byte-identical to .NET 8 on the test suite | differs from CPython in places | .NET subset |
 | Wi-Fi / networking | ✅ ESP32 family + Pico W / Pico 2 W; [features vary by port](Wi-Fi-and-Networking) (ESP-NOW and TLS are not available on every backend) | ✅ | ✅ |
@@ -712,7 +712,7 @@ optimized with superinstructions, `-O0` = plain bytecode):
 | ESP32 port | ✅ | CI: ESP-IDF build matrix for ESP32-family targets, including Wi-Fi and BLE configurations where the chip supports them |
 | Wi-Fi & networking (ESP32 family, Pico W / Pico 2 W, host sockets) | 🧪 | `t24_net` (simulated radio and loopback sockets), `tests/test_net.py` (HTTP against a local server), Studio templates, ESP-IDF and CYW43/lwIP firmware builds; [per-port capabilities](Wi-Fi-and-Networking) — reports from real boards welcome |
 | Bluetooth LE (ESP32, Pico W / Pico 2 W, Zephyr, ArduinoBLE) | 🧪 | `make ble-test`: simulated advertising, scanning, GATT client/server and security tests; CI builds NimBLE, BTstack, Zephyr and ArduinoBLE integrations; [roles and options vary by backend](Bluetooth-LE) |
-| Classic CAN (native + external MCP2515) | 🧪 | `make can-test`: API, timing, SPI/register model; [port setup and physical-test caveats](https://github.com/amir1387aht/MicroCS/blob/main/docs/CAN.md) |
+| Classic CAN (native + external MCP2515) | 🧪 | `make can-test`: API, timing, SPI/register model; [port setup and physical-test caveats](CAN-Bus) |
 | Power management (sleep, wake pins, deep sleep / shutdown) | 🧪 | `make power-test`: policy and SDK API tests; [supported modes and wake sources vary by port](Power-Management); physical wake and current-consumption testing still required |
 | Zephyr / Arduino ports | ✅ / 🧪 | CI: Zephyr 4.1 builds for 5 configurations + `native_sim` run; Arduino examples compiled for 6 boards — reports from real boards welcome |
 | Flash filesystems: TinyFS, LittleFS, YAFFS2 on internal flash, SPI NOR / SPI NAND drivers | 🧪 | `make test` (drivers, `make tinyfs-test`: TinyFS with a power cut at every flash operation), `make lfs-test`, `make yaffs-test` on simulated SPI chips with bad blocks and simulated STM32 / RP2 internal flash; CI builds the port examples with LittleFS (YAFFS2 on Pico 2, ESP32-S3, Zephyr; every STM32 board compiled with all three) and runs LittleFS / YAFFS2 on Zephyr `native_sim` |
@@ -777,7 +777,7 @@ first. The short version: `make check` must stay green, new language features ne
 whose output matches .NET (`tools/verify_dotnet.sh`), and docs must describe what the code does.
 
 Good places to start: [issues labelled *good first issue*](https://github.com/amir1387aht/MicroCS/labels/good%20first%20issue),
-a new [Studio template](https://github.com/amir1387aht/MicroCS/blob/main/tools/studio/templates/README.md), a [driver](Device-Drivers) for a sensor you own, or a
+a new [Studio template](Studio-Template-Authoring), a [driver](Device-Drivers) for a sensor you own, or a
 [port](Porting-and-Build-Systems) for your board. Questions and show-and-tell are welcome in the issues too.
 
 If MicroCS is useful to you, a ⭐ helps other people find it.

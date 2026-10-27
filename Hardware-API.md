@@ -25,7 +25,7 @@ optional power callbacks/masks; all v3 peripheral/DMA members remain unchanged.
 
 ## Rotary encoders
 
-[`RotaryEncoder`](https://github.com/amir1387aht/MicroCS/blob/main/docs/ENCODER.md) uses hardware PCNT / timer encoder / PIO counting first, with GPIO decoding only when unavailable,
+[`RotaryEncoder`](Rotary-Encoders) uses hardware PCNT / timer encoder / PIO counting first, with GPIO decoding only when unavailable,
 with atomic position/reset, deterministic disposal and an optional push-button input.
 Supported by the simulator, ESP32, RP2, STM32, Arduino and Zephyr ports.
 
@@ -210,7 +210,7 @@ pan.MoveTo(180, 1000);             // sweep in 1 s
 | `QSPI.Transfer(bus, instr, instrLines, address, addrBytes, addrLines, dummy, dataLines, bytes or count)` | every phase explicit (OSPI, displays, PSRAM) |
 | `CAN.Open(bus[, bitrate = 500000])` · `CAN.Send(bus, id, data[, extended])` · `CAN.Send(bus, frame)` | classic CAN / TWAI |
 | `CAN.Receive(bus[, timeoutMs])` → `CanFrame` or `null` · `CAN.OnReceive(bus, fn(int pending))` | callbacks on every backend |
-| `CAN.Open(bus, CanConfig)` · `CAN.OpenMcp2515(bus, spiBus, csPin[, oscillatorHz[, bitrate[, mode]]])` · `CAN.Close(bus)` | [native / external CAN setup](https://github.com/amir1387aht/MicroCS/blob/main/docs/CAN.md), listen-only, loopback and RTR |
+| `CAN.Open(bus, CanConfig)` · `CAN.OpenMcp2515(bus, spiBus, csPin[, oscillatorHz[, bitrate[, mode]]])` · `CAN.Close(bus)` | [native / external CAN setup](CAN-Bus), listen-only, loopback and RTR |
 | `new CanFrame(id, data[, extended])` | `Id`, `Extended`, `Remote`, `Length`, `Data`, `ToString()` |
 
 ### Byte helpers

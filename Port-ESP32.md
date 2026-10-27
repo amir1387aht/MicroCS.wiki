@@ -139,7 +139,7 @@ mcs_esp32_hal_init(&hal, &pins);
 | `LedStrip` | `ws2812` driver (menuconfig → MicroCS → *WS2812 / NeoPixel driver*): RMT TX on any GPIO (up to 2 strips; none on ESP32-C2); `"NEOPIXEL"` = on-board RGB LED (S3 GPIO48, C3/C6/H2 GPIO8, override `MCS_ESP32_RGB_LED`) |
 | `Timer` | `gptimer` |
 | `I2S` | `i2s_std` |
-| `CAN` | Classic CAN through legacy TWAI or IDF 5.5+ TWAI nodes (including C5); native pins/modes in `CanConfig`, or external MCP2515 over SPI ([setup](https://github.com/amir1387aht/MicroCS/blob/main/docs/CAN.md)) |
+| `CAN` | Classic CAN through legacy TWAI or IDF 5.5+ TWAI nodes (including C5); native pins/modes in `CanConfig`, or external MCP2515 over SPI ([setup](CAN-Bus)) |
 | `Watchdog` | task watchdog |
 | `RTC` | `gettimeofday` / `settimeofday` |
 | `Hal.UniqueId` | eFuse MAC |
@@ -262,7 +262,7 @@ limit. Enabling BLE uses native/static RAM outside the pool as well as managed
 C# objects inside it. Reserves are headroom, not extra VM allocations. SDK heap
 samples cannot guarantee future concurrent native allocations will succeed.
 PSRAM is not automatically selected; use an explicit custom provider if required.
-See [automatic regions and accounting](https://github.com/amir1387aht/MicroCS/blob/main/docs/MEMORY.md#automatic-bounded-regions-all-ports).
+See [automatic regions and accounting](Memory-Budgets#automatic-bounded-regions-all-ports).
 
 ## Build profile per chip
 
@@ -342,13 +342,13 @@ committed capacity, backing bytes, ceiling and region count. It never exceeds th
 backing ceiling or silently falls back to unbounded malloc on growth failure.
 Custom entrypoints must set/check these values themselves. HAL initialization
 also installs device-heap telemetry for the shell/Studio automatically.
-See [memory budgets](https://github.com/amir1387aht/MicroCS/blob/main/docs/MEMORY.md): the device heap includes the reserved
+See [memory budgets](Memory-Budgets): the device heap includes the reserved
 pool and SDK costs, but is not total physical SRAM. No ESP32 hardware measurement
 or arbitrary-app 40 KiB guarantee is implied by the host regression.
 
 ## Rotary encoders
 
-[RotaryEncoder](https://github.com/amir1387aht/MicroCS/blob/main/docs/ENCODER.md) prefers PCNT,
+[RotaryEncoder](Rotary-Encoders) prefers PCNT,
 with software GPIO decoding only when no native backend supports the selected
 pins. `encoder.Backend` reports the actual selection. See the guide for pin
 bindings, resource ownership, setup and counter-service limits.

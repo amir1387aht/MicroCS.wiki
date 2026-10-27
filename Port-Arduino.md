@@ -10,7 +10,7 @@ ESP32-S3, ESP32-C3, Raspberry Pi Pico, Pico 2 and the Nano 33 BLE (nRF52840, Mbe
 ## Install
 
 ```sh
-python3 tools/make_arduino.py      # → dist/arduino/MicroCS-1.17.0.zip
+python3 tools/make_arduino.py      # → dist/arduino/MicroCS-1.18.0.zip
 ```
 
 Arduino IDE: *Sketch → Include Library → Add .ZIP Library…*. PlatformIO:
@@ -76,7 +76,7 @@ mcs_arduino_i2s_pins(0, 26, 25, 22, 35);               // I2S.Open(0, ...): bclk
 | `PWM` | `analogWrite` + frequency (12-bit duty on ESP32, 16-bit on RP2040 / Teensy) |
 | `LedStrip` | `ws2812` driver (`tools/make_arduino.py --no-ws2812` leaves it out): WS2812 on any pin: RMT (ESP32 core 3), PIO (Arduino-Pico), otherwise Adafruit_NeoPixel when the sketch includes `<Adafruit_NeoPixel.h>`; `"NEOPIXEL"` = `PIN_NEOPIXEL` / `PIN_RGB_LED` |
 | `I2S` | ESP32 (IDF standard-mode driver, TX / RX / duplex), RP2040 (`I2S` library, WS = BCLK + 1) |
-| `CAN` | Native classic CAN on ESP32 TWAI; external MCP2515 over SPI/GPIO on other cores ([setup](https://github.com/amir1387aht/MicroCS/blob/main/docs/CAN.md)) |
+| `CAN` | Native classic CAN on ESP32 TWAI; external MCP2515 over SPI/GPIO on other cores ([setup](CAN-Bus)) |
 | `Watchdog` | ESP32 task watchdog, RP2040, AVR |
 | `Timer` | software timers, run from the REPL loop / `Hal.Poll()` |
 | `RTC` | software clock from `millis()` |
@@ -104,7 +104,7 @@ Studio/recovery precautions. Unsupported modes throw; they do not fall back to d
 
 ## Rotary encoders
 
-[RotaryEncoder](https://github.com/amir1387aht/MicroCS/blob/main/docs/ENCODER.md) prefers PCNT on ESP32 and PIO on Arduino-Pico,
+[RotaryEncoder](Rotary-Encoders) prefers PCNT on ESP32 and PIO on Arduino-Pico,
 with software GPIO decoding only when no native backend supports the selected
 pins. `encoder.Backend` reports the actual selection. See the guide for pin
 bindings, resource ownership, setup and counter-service limits.
