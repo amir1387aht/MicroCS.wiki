@@ -52,9 +52,9 @@ int main(void) {
 Prefer your own main loop or an RTOS task? Call `mcs_runtime_start(&rt, &cfg)` once and
 `mcs_runtime_step(&rt, timeout_ms)` whenever you like — it never blocks longer than asked.
 
-Ready-made projects: [ports/rp2/example](https://github.com/amir1387aht/MicroCS/tree/feat/file-streams-template-filter/ports/rp2/example),
-[ports/esp32/example](https://github.com/amir1387aht/MicroCS/tree/feat/file-streams-template-filter/ports/esp32/example), [ports/stm32/example_main.c](https://github.com/amir1387aht/MicroCS/blob/feat/file-streams-template-filter/ports/stm32/example_main.c),
-[ports/zephyr/example](https://github.com/amir1387aht/MicroCS/tree/feat/file-streams-template-filter/ports/zephyr/example), [ports/arduino/examples/MicroCS_REPL](https://github.com/amir1387aht/MicroCS/tree/feat/file-streams-template-filter/ports/arduino/examples/MicroCS_REPL).
+Ready-made projects: [ports/rp2/example](https://github.com/amir1387aht/MicroCS/tree/main/ports/rp2/example),
+[ports/esp32/example](https://github.com/amir1387aht/MicroCS/tree/main/ports/esp32/example), [ports/stm32/example_main.c](https://github.com/amir1387aht/MicroCS/blob/main/ports/stm32/example_main.c),
+[ports/zephyr/example](https://github.com/amir1387aht/MicroCS/tree/main/ports/zephyr/example), [ports/arduino/examples/MicroCS_REPL](https://github.com/amir1387aht/MicroCS/tree/main/ports/arduino/examples/MicroCS_REPL).
 Try it on the PC first: `./mcs --repl --sim`.
 
 ## 2. Boot sequence
@@ -71,7 +71,7 @@ Jobs, timers and interrupt callbacks keep running while the REPL waits for input
 ## 3. The REPL
 
 ```text
-MicroCS 1.18.0 C# REPL. .help for commands, Ctrl-E paste mode, Ctrl-A machine mode.
+MicroCS 1.17.0 C# REPL. .help for commands, Ctrl-E paste mode, Ctrl-A machine mode.
 > var adc = ADC.ReadMillivolts(0);
 > adc
 1650
@@ -189,7 +189,7 @@ The tool sends Ctrl-A first, so it works whether the device sits in the REPL or 
 on a desktop (they have [Web Serial](https://developer.mozilla.org/docs/Web/API/Web_Serial_API)),
 click **Connect** and pick the board's port. It speaks the protocol above, like `mcs_remote.py`.
 
-Offline, open [`tools/studio/index.html`](https://github.com/amir1387aht/MicroCS/blob/feat/file-streams-template-filter/tools/studio/index.html) from a clone or the
+Offline, open [`tools/studio/index.html`](https://github.com/amir1387aht/MicroCS/blob/main/tools/studio/index.html) from a clone or the
 release zip — double-click is enough, no server. The page is plain HTML/CSS/JS split by job
 (`studio.css` look, `studio.js` app, `templates/` templates — one folder per category, bundled into `templates.js` — `snippets.js`, `docs.js`
 signatures, `lang.js` language service, `api.js` member names, see
@@ -219,7 +219,7 @@ Dark (Light via the theme button).
   updated firmware with `check` and `project`. See [Studio workflows](MicroCS-Studio#project-mode)
   for limits, defaults, legacy opt-out and non-atomic project-upload caveats.
 * **IntelliSense** — every library member has a signature and a one-line doc
-  ([`docs.js`](https://github.com/amir1387aht/MicroCS/blob/feat/file-streams-template-filter/tools/studio/docs.js)). Typing `GPIO.` lists the members with their return
+  ([`docs.js`](https://github.com/amir1387aht/MicroCS/blob/main/tools/studio/docs.js)). Typing `GPIO.` lists the members with their return
   types and a doc panel; typing `(` or `,` shows parameter info with the active parameter,
   `↑`/`↓` for overloads and hints such as the valid `GPIO` modes; hovering a name shows its
   signature or type; `using System.C` completes namespaces. Types are inferred from
@@ -251,7 +251,7 @@ Dark (Light via the theme button).
   features. *Add* opens one as a new file, *Insert at cursor* pastes it into the current one.
   Search matches every word in names, descriptions and code, *Recent* keeps the last ones used,
   the preview shows tags (*Wi-Fi*, *OLED*, *jobs* …) and links the source file. The templates are
-  plain files in [`tools/studio/templates/`](Studio-Template-Authoring), one folder per
+  plain files in [`tools/studio/templates/`](https://github.com/amir1387aht/MicroCS/blob/main/tools/studio/templates/README.md), one folder per
   category; CI compiles and runs each one on the simulated board (`tests/studio/test_templates.js`).
 * **Console** — the C# REPL (variables survive between lines and file operations; `↑`/`↓`
   history, `Shift+Enter` for multi-line input) or raw shell commands (`jobs`, `cat`, `help` …).

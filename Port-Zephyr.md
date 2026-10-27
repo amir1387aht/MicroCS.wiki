@@ -4,12 +4,12 @@ One port for every board Zephyr supports (nRF52/53/54, NXP i.MX RT / Kinetis / L
 Atmel SAM, RP2040, ESP32, Renesas, Silicon Labs…), using only Zephyr's portable driver APIs.
 The example turns any board into a complete MicroCS device: C# REPL on the console (UART or
 USB), files on LittleFS, `/boot.cs` · `/jobs.cfg` · `/main.cs` at start-up, every peripheral
-from the devicetree, and the machine protocol [MicroCS Studio](https://github.com/amir1387aht/MicroCS/tree/feat/file-streams-template-filter/tools/studio) and
+from the devicetree, and the machine protocol [MicroCS Studio](https://github.com/amir1387aht/MicroCS/tree/main/tools/studio) and
 `tools/mcs_remote.py` use.
 
 Tested with Zephyr **4.1** (needs 3.6 or newer). CI builds the example for `native_sim`,
 `nrf52840dk/nrf52840` (UART and USB console), `rpi_pico` and `nucleo_f429zi`, and runs the
-`native_sim` firmware through [`tests/zephyr/smoke.py`](https://github.com/amir1387aht/MicroCS/blob/feat/file-streams-template-filter/tests/zephyr/smoke.py)
+`native_sim` firmware through [`tests/zephyr/smoke.py`](https://github.com/amir1387aht/MicroCS/blob/main/tests/zephyr/smoke.py)
 (REPL, upload/run/ls/mv/rm, jobs, files surviving a restart).
 
 ## Quick start
@@ -53,7 +53,7 @@ west build -b native_sim/native/64 microcs/ports/zephyr/example
 `mcs_zephyr_fs_mount()` mounts LittleFS on the board's `storage_partition` at `/lfs` (formats
 it the first time, or reuses an `fstab` automount) and C# sees it as `/`. Boards without a
 storage partition fall back to a RAM filesystem — add one in `boards/<board>.overlay` (see
-[`boards/rpi_pico.overlay`](https://github.com/amir1387aht/MicroCS/blob/feat/file-streams-template-filter/ports/zephyr/example/boards/rpi_pico.overlay)). **TinyFS** (built into MicroCS) on the same partition:
+[`boards/rpi_pico.overlay`](https://github.com/amir1387aht/MicroCS/blob/main/ports/zephyr/example/boards/rpi_pico.overlay)). **TinyFS** (built into MicroCS) on the same partition:
 `-DEXTRA_CONF_FILE=overlay-tinyfs.conf` (`CONFIG_MICROCS_TINYFS=y`). **YAFFS2** on the same partition: build with
 `-DEXTRA_CONF_FILE=overlay-yaffs2.conf` (`CONFIG_MICROCS_YAFFS2=y`; yaffs2 from `-DMICROCS_YAFFS2_DIR=...`, the west workspace
 `modules/fs/yaffs2`, or a one-time download with `-DMICROCS_FS_DOWNLOAD=ON` — GPLv2 or commercial licence); `mcs_zephyr_flash_area_init()` wraps any flash area as an
@@ -79,14 +79,14 @@ cfg.fs_ops = &mcs_zephyr_fs_ops; cfg.fs_ctx = &sd;  // mcs_runtime_cfg_t
 | `LedStrip` | `ws2812` driver (`CONFIG_MICROCS_WS2812`, default y): `led_strip` device at alias `led-strip` (`CONFIG_LED_STRIP=y`, `chain-length`); the pin argument is ignored |
 | `DAC` | alias `mcs-dac` |
 | `I2S.Open(n)` | alias `mcs-i2sN` (fallback: `i2s0`) — memory-slab streaming, `CONFIG_I2S=y` |
-| `CAN.Open(n)` | Classic CAN via alias `mcs-canN` (bus 0 falls back to chosen `zephyr,canbus`), `CONFIG_CAN=y`; [MCP2515 and configuration](CAN-Bus) |
+| `CAN.Open(n)` | Classic CAN via alias `mcs-canN` (bus 0 falls back to chosen `zephyr,canbus`), `CONFIG_CAN=y`; [MCP2515 and configuration](https://github.com/amir1387aht/MicroCS/blob/main/docs/CAN.md) |
 | `Watchdog` | alias `watchdog0` (fallback: `wdt0`, `wdt`, `iwdg`) |
 | `RTC` | alias `rtc` with `CONFIG_RTC=y`, else a software clock |
 | `Hal.UniqueId` / `Hal.Reset` | `hwinfo` / `sys_reboot` |
 | `Timer` | `k_timer` (4 timers) |
 
-Ready-made overlays: [`nrf52840dk_nrf52840`](https://github.com/amir1387aht/MicroCS/blob/feat/file-streams-template-filter/ports/zephyr/example/boards/nrf52840dk_nrf52840.overlay)
-(ADC, PWM on LED1, I2S), [`rpi_pico`](https://github.com/amir1387aht/MicroCS/blob/feat/file-streams-template-filter/ports/zephyr/example/boards/rpi_pico.overlay) (ADC incl. temperature,
+Ready-made overlays: [`nrf52840dk_nrf52840`](https://github.com/amir1387aht/MicroCS/blob/main/ports/zephyr/example/boards/nrf52840dk_nrf52840.overlay)
+(ADC, PWM on LED1, I2S), [`rpi_pico`](https://github.com/amir1387aht/MicroCS/blob/main/ports/zephyr/example/boards/rpi_pico.overlay) (ADC incl. temperature,
 PWM on the LED, 512 KB LittleFS, hardware RTC). QSPI is not exposed (Zephyr has no portable
 QSPI API; use the flash API from C).
 
@@ -126,7 +126,7 @@ Studio/recovery precautions. Unsupported modes throw; they do not fall back to d
 
 ## Rotary encoders
 
-[RotaryEncoder](Rotary-Encoders) prefers a board-supplied native counter backend, otherwise GPIO interrupts,
+[RotaryEncoder](https://github.com/amir1387aht/MicroCS/blob/main/docs/ENCODER.md) prefers a board-supplied native counter backend, otherwise GPIO interrupts,
 with software GPIO decoding only when no native backend supports the selected
 pins. `encoder.Backend` reports the actual selection. See the guide for pin
 bindings, resource ownership, setup and counter-service limits.

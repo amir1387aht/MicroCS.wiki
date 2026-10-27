@@ -2,12 +2,10 @@
 
 All notable changes. Versions follow `MCS_VERSION_*` in `include/mcs.h`.
 
-## 1.18.0 — File streams and Studio improvements
+## Unreleased
 
-* Add bounded-memory C# FileStream byte-range reads/writes, seek/position,
-  flush/disposal and portable backend operations with automatic handle cleanup.
-* Default Studio templates to a persistent Supported only filter; show all
-  remains available, including unknown/legacy requirements and offline browsing.
+* Publish/read worker activity atomically so concurrent runtime pool callbacks
+  do not race when additional workers start or workers finish shutdown.
 
 * Coalesce repeated Studio file-open clicks by normalized path and connection,
   prevent duplicate device tabs, ignore stale downloads after reconnect, and
@@ -15,6 +13,14 @@ All notable changes. Versions follow `MCS_VERSION_*` in `include/mcs.h`.
 * Skip identical saved-file uploads in File mode after fresh device-byte
   verification; changed/new files still upload and compile checks remain intact.
   Device flow control, upload window and firmware RAM budgets are unchanged.
+
+* Add portable, automatically growing multi-region pools with a hard combined
+  backing cap, cross-region realloc, and ownership-safe idle trimming/shutdown.
+  Static buffers remain supported; OS-backed targets need only a cap, while
+  allocator-free MCUs retain static buffers or a board-provided safe provider.
+* Use an internal-RAM, native-reserve-aware provider in the ESP32 example instead
+  of requiring the entire VM pool to fit in one native allocation. Preserve radio
+  headroom; report committed backing, ceiling and region count in shell/Studio.
 
 * Refresh clean Studio device tabs after runs and explorer refreshes, including
   same-size changes and files outside the selected folder. Check the visible
@@ -254,7 +260,7 @@ All notable changes. Versions follow `MCS_VERSION_*` in `include/mcs.h`.
 
 * **Templates are plain files** — `tools/studio/templates/<nn-category>/` holds one `.cs`
   (or `.cfg`) file per template and a `templates.txt` that names and describes every file of
-  the folder ([how to add one](Studio-Template-Authoring)). `tools/studio/gen_templates.py`
+  the folder ([how to add one](https://github.com/amir1387aht/MicroCS/blob/main/tools/studio/templates/README.md)). `tools/studio/gen_templates.py`
   bundles them into `templates.js` (Studio still runs from `file://`); `--check` runs in CI and
   `make docs-check`, and fails on undescribed, missing or duplicate files. Snippets moved to
   `tools/studio/snippets.js`.
@@ -638,7 +644,7 @@ real sockets + HTTP on the PC. Reference: [docs/NETWORK.md](Wi-Fi-and-Networking
   `-DMICROCS_SERVO=OFF`, `CONFIG_MICROCS_SERVO=n`, `make_arduino.py --no-servo`,
   `MICROCS_SERVO := 0`. Studio: Servo templates (sweep, smooth motion, pan/tilt with two servos),
   a `servo` snippet, completions and docs.
-* **Config header with the defaults set:** [`config/mcs_user_config.h`](https://github.com/amir1387aht/MicroCS/blob/feat/file-streams-template-filter/config/mcs_user_config.h)
+* **Config header with the defaults set:** [`config/mcs_user_config.h`](https://github.com/amir1387aht/MicroCS/blob/main/config/mcs_user_config.h)
   now holds every option *set* to its default value (each in `#ifndef`, so `-D` and the build
   systems still win) — copying it enables it, then edit the values. Only the options detected per
   compiler / CPU / board stay commented. `tools/gen_config.py --profile lowram -o
@@ -655,7 +661,7 @@ real sockets + HTTP on the PC. Reference: [docs/NETWORK.md](Wi-Fi-and-Networking
 ## 1.8.0 — project config header
 
 * **`mcs_user_config.h`, one header for every build option:** copy the new template
-  [`config/mcs_user_config.h`](https://github.com/amir1387aht/MicroCS/blob/feat/file-streams-template-filter/config/mcs_user_config.h) — every `MCS_*` option of the core,
+  [`config/mcs_user_config.h`](https://github.com/amir1387aht/MicroCS/blob/main/config/mcs_user_config.h) — every `MCS_*` option of the core,
   modules and ports, commented out with its default and a description — into your project and
   uncomment what you change. `include/mcs_config.h` includes it before anything else, so the
   library, the ports and the application all see it. It is found automatically when it is on the
@@ -1066,7 +1072,7 @@ Guide: [docs/LOW_RESOURCE.md](Small-MCUs).
 - `class X : IOException` was treated as an interface by the `I`+uppercase heuristic.
 
 ### Docs, examples, tests
-- New: [docs/LOW_RESOURCE.md](Small-MCUs), [examples/lowram/](https://github.com/amir1387aht/MicroCS/tree/feat/file-streams-template-filter/examples/lowram).
+- New: [docs/LOW_RESOURCE.md](Small-MCUs), [examples/lowram/](https://github.com/amir1387aht/MicroCS/tree/main/examples/lowram).
 - New test `t14_low_resource.cs` (exception subclasses of built-ins, globals, string churn,
   dictionary index widths, collection interop) — byte-identical to .NET 8.
 - Every script test now also runs as an XIP image (46 runs); 104 C unit checks (XIP images,

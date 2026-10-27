@@ -69,14 +69,14 @@ For 32–64 KB RAM parts see [LOW_RESOURCE.md](Small-MCUs).
 1. Add MicroCS to your build — `include microcs.mk`, `add_subdirectory(MicroCS)`, an ESP-IDF
    component, a Zephyr module, a PlatformIO/Arduino library, or just the `.c` files in your
    IDE. Every variant is in [PORTING.md](Porting-and-Build-Systems).
-2. Optional: configure it. Copy [`config/mcs_user_config.h`](https://github.com/amir1387aht/MicroCS/blob/feat/file-streams-template-filter/config/mcs_user_config.h)
+2. Optional: configure it. Copy [`config/mcs_user_config.h`](https://github.com/amir1387aht/MicroCS/blob/main/config/mcs_user_config.h)
    into your project as `mcs_user_config.h` — it holds every option with its default
    value — and edit the values you change. For another profile's defaults generate it:
    `python3 tools/gen_config.py --profile embedded -o mcs_user_config.h` (`auto`, `min`,
    `tiny`, `mcu`, `lowram`, `embedded`, `linux` — see `include/profiles/`). `-D…` options work too and win over
    the header. Details: [CONFIGURATION.md](Configuration).
 3. Create a VM on a static pool and run a script (a runnable version is
-   [`examples/quickstart_embed.c`](https://github.com/amir1387aht/MicroCS/blob/feat/file-streams-template-filter/examples/quickstart_embed.c), `make quickstart`):
+   [`examples/quickstart_embed.c`](https://github.com/amir1387aht/MicroCS/blob/main/examples/quickstart_embed.c), `make quickstart`):
 
 ```c
 #include "mcs.h"
@@ -108,9 +108,9 @@ script functions from C, limits and the GC contract: [EMBEDDING.md](Embedding).
 
 `mcs_runtime_run()` turns the board into a C# device: REPL on the console, `/boot.cs` and
 `/main.cs` from the filesystem, jobs, interrupt callbacks and an upload protocol. Start from
-a ready-made project — [Pico](https://github.com/amir1387aht/MicroCS/tree/feat/file-streams-template-filter/ports/rp2/example), [ESP32](https://github.com/amir1387aht/MicroCS/tree/feat/file-streams-template-filter/ports/esp32/example),
-[STM32 CubeMX](https://github.com/amir1387aht/MicroCS/blob/feat/file-streams-template-filter/ports/stm32/example_main.c), [Zephyr](https://github.com/amir1387aht/MicroCS/tree/feat/file-streams-template-filter/ports/zephyr/example),
-[Arduino](https://github.com/amir1387aht/MicroCS/tree/feat/file-streams-template-filter/ports/arduino/examples/MicroCS_REPL) — then upload programs from the PC:
+a ready-made project — [Pico](https://github.com/amir1387aht/MicroCS/tree/main/ports/rp2/example), [ESP32](https://github.com/amir1387aht/MicroCS/tree/main/ports/esp32/example),
+[STM32 CubeMX](https://github.com/amir1387aht/MicroCS/blob/main/ports/stm32/example_main.c), [Zephyr](https://github.com/amir1387aht/MicroCS/tree/main/ports/zephyr/example),
+[Arduino](https://github.com/amir1387aht/MicroCS/tree/main/ports/arduino/examples/MicroCS_REPL) — then upload programs from the PC:
 
 ```sh
 ./mcs --shell --fs device_root      # try the protocol on the host first

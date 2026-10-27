@@ -148,8 +148,8 @@ there is one, otherwise the file is loaded.
 * **Less RAM for U8g2:** add `_1` to the name (`"ssd1306_i2c_128x64_noname_1"`) and draw in
   `oled.Draw(() => { ... });` (page mode).
 * **Buttons and menus:** `oled.Begin(selectPin, nextPin, prevPin)` + `UserInterfaceSelectionList(...)`
-  ([`examples/u8g2/menu.cs`](https://github.com/amir1387aht/MicroCS/blob/feat/file-streams-template-filter/examples/u8g2/menu.cs)).
-* **Sensor values on the screen:** [`examples/u8g2/sensor_log.cs`](https://github.com/amir1387aht/MicroCS/blob/feat/file-streams-template-filter/examples/u8g2/sensor_log.cs).
+  ([`examples/u8g2/menu.cs`](https://github.com/amir1387aht/MicroCS/blob/main/examples/u8g2/menu.cs)).
+* **Sensor values on the screen:** [`examples/u8g2/sensor_log.cs`](https://github.com/amir1387aht/MicroCS/blob/main/examples/u8g2/sensor_log.cs).
 * **Ready-made scripts:** MicroCS Studio → *Templates* → *U8g2 displays* (20 examples: shapes,
   fonts, bitmaps, menus, dashboard, clock, U8x8 ...).
 * **Try it on the PC first:** `make fetch-u8g2 mcs-u8g2 && ./build/mcs_u8g2 --oled main.cs`.

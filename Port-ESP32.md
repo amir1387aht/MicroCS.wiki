@@ -15,7 +15,7 @@ menuconfig or regenerate `sdkconfig` after backing up custom settings.
 
 ## Quick start — MicroCS as the whole firmware
 
-[`example/`](https://github.com/amir1387aht/MicroCS/tree/feat/file-streams-template-filter/ports/esp32/example) is a complete ESP-IDF project. Copy it, put MicroCS in
+[`example/`](https://github.com/amir1387aht/MicroCS/tree/main/ports/esp32/example) is a complete ESP-IDF project. Copy it, put MicroCS in
 `components/MicroCS`, build:
 
 ```sh
@@ -61,7 +61,7 @@ bool on_flash = mcs_esp32_littlefs("storage", &cfg.fs_ops, &cfg.fs_ctx);   // be
 if (!on_flash) cfg.ramfs_size = 32 * 1024;                                 // no partition: RAM disk
 ```
 
-* **Partition**: `storage` in [`example/partitions.csv`](https://github.com/amir1387aht/MicroCS/blob/feat/file-streams-template-filter/ports/esp32/example/partitions.csv) (type `data`,
+* **Partition**: `storage` in [`example/partitions.csv`](https://github.com/amir1387aht/MicroCS/blob/main/ports/esp32/example/partitions.csv) (type `data`,
   subtype `spiffs`). It is formatted automatically on first boot. The example is laid out
   for **4 MB** of flash (2 MB app with Wi-Fi and TLS, ~1.9 MB files). On bigger flash set *Serial flasher
   config → Flash size* in menuconfig (or `CONFIG_ESPTOOLPY_FLASHSIZE_8MB=y` in
@@ -75,7 +75,7 @@ if (!on_flash) cfg.ramfs_size = 32 * 1024;                                 // no
 
   Building without radios (`CONFIG_MICROCS_WIFI=n`, `CONFIG_MICROCS_BLE=n`)?
   A 1.5 MB app is enough — use
-  [`example/partitions_nowifi.csv`](https://github.com/amir1387aht/MicroCS/blob/feat/file-streams-template-filter/ports/esp32/example/partitions_nowifi.csv)
+  [`example/partitions_nowifi.csv`](https://github.com/amir1387aht/MicroCS/blob/main/ports/esp32/example/partitions_nowifi.csv)
   (`CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions_nowifi.csv"`): `factory` `0x180000`,
   `storage` `0x270000` (2.4 MB) at `0x190000`, as older no-Wi-Fi releases did.
 
@@ -139,7 +139,7 @@ mcs_esp32_hal_init(&hal, &pins);
 | `LedStrip` | `ws2812` driver (menuconfig → MicroCS → *WS2812 / NeoPixel driver*): RMT TX on any GPIO (up to 2 strips; none on ESP32-C2); `"NEOPIXEL"` = on-board RGB LED (S3 GPIO48, C3/C6/H2 GPIO8, override `MCS_ESP32_RGB_LED`) |
 | `Timer` | `gptimer` |
 | `I2S` | `i2s_std` |
-| `CAN` | Classic CAN through legacy TWAI or IDF 5.5+ TWAI nodes (including C5); native pins/modes in `CanConfig`, or external MCP2515 over SPI ([setup](CAN-Bus)) |
+| `CAN` | Classic CAN through legacy TWAI or IDF 5.5+ TWAI nodes (including C5); native pins/modes in `CanConfig`, or external MCP2515 over SPI ([setup](https://github.com/amir1387aht/MicroCS/blob/main/docs/CAN.md)) |
 | `Watchdog` | task watchdog |
 | `RTC` | `gettimeofday` / `settimeofday` |
 | `Hal.UniqueId` | eFuse MAC |
@@ -197,7 +197,7 @@ builds are still available for users who deliberately disable networking.
 ## Bluetooth LE
 
 Included in BLE-capable release images; opt-in for custom builds:
-[`sdkconfig.ble`](https://github.com/amir1387aht/MicroCS/blob/feat/file-streams-template-filter/ports/esp32/example/sdkconfig.ble) turns on NimBLE and
+[`sdkconfig.ble`](https://github.com/amir1387aht/MicroCS/blob/main/ports/esp32/example/sdkconfig.ble) turns on NimBLE and
 `CONFIG_MICROCS_BLE` (C# `Ble`, `BleService`, `BleConnection`, `BleUart`; [BLE.md](Bluetooth-LE)):
 
 ```sh
@@ -241,18 +241,28 @@ filesystem. In an existing C5 / C61 configuration select `partitions_large.csv` 
 *Partition Table → Custom partition CSV file*.
 
 These are compile / simulator checks, not real-board radio validation.
-Backend: [`mcs_port_esp32_ble.c`](https://github.com/amir1387aht/MicroCS/blob/feat/file-streams-template-filter/ports/esp32/mcs_port_esp32_ble.c).
+Backend: [`mcs_port_esp32_ble.c`](https://github.com/amir1387aht/MicroCS/blob/main/ports/esp32/mcs_port_esp32_ble.c).
 
-The backend is [`mcs_port_esp32_net.c`](https://github.com/amir1387aht/MicroCS/blob/feat/file-streams-template-filter/ports/esp32/mcs_port_esp32_net.c); the C# API, events, options and
+The backend is [`mcs_port_esp32_net.c`](https://github.com/amir1387aht/MicroCS/blob/main/ports/esp32/mcs_port_esp32_net.c); the C# API, events, options and
 limits are in [docs/NETWORK.md](Wi-Fi-and-Networking).
 
 ## Memory
 
-The example allocates up to 192 KB for the VM with `heap_caps_malloc`, clamped to the largest
-free block minus a 32 KB reserve for drivers and FreeRTOS, plus the Wi-Fi reserve when Wi-Fi is
-built in (~90 KB on the C2); a RAM disk (a
-sixth of the heap) is only used when there is no `storage` partition; 96 KB is plenty
-for the REPL on the C3. On boards with PSRAM you can pass `MALLOC_CAP_SPIRAM`.
+The example grows a bounded multi-region VM pool on demand, up to
+`CONFIG_MICROCS_VM_HEAP_KB` (192 KiB by default). No region addresses are needed.
+`mcs_esp32_heap_init()` supplies an ESP-IDF provider using internal byte-addressable
+RAM. Each growth request keeps a 32 KiB base native reserve plus configured Wi-Fi
+and BLE reserves, and leaves an 8 KiB contiguous allocation margin. The pool cap
+includes all acquired region backing and metadata; one object still needs one
+contiguous block. Empty owned regions can be returned on application replacement.
+A RAM disk (one sixth of the cap) is used only without a `storage` partition.
+
+This avoids the old whole-pool single-block limit, not the chip's physical RAM
+limit. Enabling BLE uses native/static RAM outside the pool as well as managed
+C# objects inside it. Reserves are headroom, not extra VM allocations. SDK heap
+samples cannot guarantee future concurrent native allocations will succeed.
+PSRAM is not automatically selected; use an explicit custom provider if required.
+See [automatic regions and accounting](https://github.com/amir1387aht/MicroCS/blob/main/docs/MEMORY.md#automatic-bounded-regions-all-ports).
 
 ## Build profile per chip
 
@@ -264,7 +274,7 @@ compiled in every profile.
 
 Every other option (VM limits, stdlib switches, `MCS_ESP32_FS_PATH`, …) goes into a
 `mcs_user_config.h` in the project folder or `main/` (template:
-[`config/mcs_user_config.h`](https://github.com/amir1387aht/MicroCS/blob/feat/file-streams-template-filter/config/mcs_user_config.h)), found automatically; *Project config
+[`config/mcs_user_config.h`](https://github.com/amir1387aht/MicroCS/blob/main/config/mcs_user_config.h)), found automatically; *Project config
 header* in the same menu names another file. The menuconfig choices win over the header,
 except the profile: `MCS_PROFILE` in the header wins. See [CONFIGURATION.md](Configuration).
 
@@ -327,17 +337,18 @@ The example firmware exposes `MICROCS_VM_HEAP_KB`, `MICROCS_VM_STACK_SLOTS` and
 `MICROCS_VM_MAX_FRAMES` in menuconfig. The pool ceiling remains 192 KiB; slots and frames grow on demand. Zero stack/frame settings
 preserve profile defaults (full: 1024/64, embedded: 512/64). For the representative 40 KiB OLED/menu Project use **40 / 0 / 0**
 and a flash filesystem. This bounds the pool while retaining normal profile execution ceilings, not a smaller build profile.
-The example prints actual pool capacity, never exceeds its ceiling and stops
-startup if pool allocation fails instead of silently falling back to malloc.
+The example prints its ceiling and native reserve. Shell/Studio report currently
+committed capacity, backing bytes, ceiling and region count. It never exceeds the
+backing ceiling or silently falls back to unbounded malloc on growth failure.
 Custom entrypoints must set/check these values themselves. HAL initialization
 also installs device-heap telemetry for the shell/Studio automatically.
-See [memory budgets](Memory-Budgets): the device heap includes the reserved
+See [memory budgets](https://github.com/amir1387aht/MicroCS/blob/main/docs/MEMORY.md): the device heap includes the reserved
 pool and SDK costs, but is not total physical SRAM. No ESP32 hardware measurement
 or arbitrary-app 40 KiB guarantee is implied by the host regression.
 
 ## Rotary encoders
 
-[RotaryEncoder](Rotary-Encoders) prefers PCNT,
+[RotaryEncoder](https://github.com/amir1387aht/MicroCS/blob/main/docs/ENCODER.md) prefers PCNT,
 with software GPIO decoding only when no native backend supports the selected
 pins. `encoder.Backend` reports the actual selection. See the guide for pin
 bindings, resource ownership, setup and counter-service limits.

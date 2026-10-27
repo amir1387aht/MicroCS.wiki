@@ -52,7 +52,7 @@ file, `MICROCS_CONFIG=NONE` ignores it. `MICROCS_MODULES=OFF` builds only the co
 Clone into `components/MicroCS` (or add it with the IDF component manager — `idf_component.yml`
 is included). The same `CMakeLists.txt` detects ESP-IDF and registers a component with the
 ESP32 port. In your `main/CMakeLists.txt` nothing is needed (IDF links all components) — see
-[ports/esp32/example](https://github.com/amir1387aht/MicroCS/tree/feat/file-streams-template-filter/ports/esp32/example). Options: `idf.py menuconfig` → *MicroCS*
+[ports/esp32/example](https://github.com/amir1387aht/MicroCS/tree/main/ports/esp32/example). Options: `idf.py menuconfig` → *MicroCS*
 (profile, filesystem, ws2812) and a `mcs_user_config.h` in the project folder or `main/`
 (or *Project config header* in menuconfig) for everything else.
 
@@ -63,7 +63,7 @@ and enable it in `prj.conf`:
 CONFIG_MICROCS=y
 ```
 `zephyr/module.yml`, `zephyr/CMakeLists.txt` and `zephyr/Kconfig` do the rest. See
-[ports/zephyr/example](https://github.com/amir1387aht/MicroCS/tree/feat/file-streams-template-filter/ports/zephyr/example). A `mcs_user_config.h` in the application
+[ports/zephyr/example](https://github.com/amir1387aht/MicroCS/tree/main/ports/zephyr/example). A `mcs_user_config.h` in the application
 folder (or its `include/` / `src/`) is used automatically; `CONFIG_MICROCS_USER_CONFIG_FILE`
 names another one.
 
@@ -78,7 +78,7 @@ port, `arduino` → Arduino port, `stm32cube` → STM32 port, `zephyr` → Zephy
 
 ### Arduino IDE
 ```sh
-python3 tools/make_arduino.py          # → dist/arduino/MicroCS/ and dist/arduino/MicroCS-1.18.0.zip
+python3 tools/make_arduino.py          # → dist/arduino/MicroCS/ and dist/arduino/MicroCS-1.17.0.zip
 ```
 Sketch → Include Library → Add .ZIP Library, then open *File → Examples → MicroCS*.
 The Arduino IDE has no per-library `-D` flags, so options live in the packaged
@@ -92,9 +92,9 @@ compiler flags, no extensions; GCC, Clang,
 ARMCC 6, IAR and MSVC (host) are fine. Recommended: `-Os` (or `-O2` for speed).
 
 ### Configuration
-All options are `#define`s with defaults in [`include/mcs_config.h`](https://github.com/amir1387aht/MicroCS/blob/feat/file-streams-template-filter/include/mcs_config.h).
+All options are `#define`s with defaults in [`include/mcs_config.h`](https://github.com/amir1387aht/MicroCS/blob/main/include/mcs_config.h).
 Set them in a project header `mcs_user_config.h` — copy the template
-[`config/mcs_user_config.h`](https://github.com/amir1387aht/MicroCS/blob/feat/file-streams-template-filter/config/mcs_user_config.h), which sets every option, including
+[`config/mcs_user_config.h`](https://github.com/amir1387aht/MicroCS/blob/main/config/mcs_user_config.h), which sets every option, including
 the port options, to its default value, and edit what you change — or with `-D…`, which wins
 over the header. Ready-made profiles in `include/profiles/`: `auto`, `min`, `tiny`, `mcu`,
 `lowram`, `embedded`, `linux`; `python3 tools/gen_config.py --profile embedded -o
@@ -127,7 +127,7 @@ and a console transport, which is all `mcs_runtime` needs.
 
 | Hook | Bare metal | FreeRTOS | Zephyr | ESP-IDF | pico-sdk |
 |---|---|---|---|---|---|
-| `realloc_fn` | `mcs_pool_realloc` on a static buffer (recommended everywhere) | same | same | same | same |
+| `realloc_fn` | `mcs_pool_realloc` on static or automatic bounded regions | same | same | same | same |
 | `write_fn` | UART TX | UART driver | `printk` / UART API | `fwrite(stdout)` / `uart_write_bytes` | `stdio_put_string` |
 | `ticks_fn` | SysTick ms | `xTaskGetTickCount() * portTICK_PERIOD_MS` | `k_uptime_get_32()` | `esp_timer_get_time() / 1000` | `to_ms_since_boot(get_absolute_time())` |
 | `delay_fn` | busy wait / `WFI` | `vTaskDelay(pdMS_TO_TICKS(ms))` | `k_msleep(ms)` | `vTaskDelay` | `sleep_ms` |
@@ -139,7 +139,7 @@ script at the next safe point. Peripheral events from ISRs go through `mcs_hal_p
 
 ## 4. Support a new chip
 
-1. Copy [`ports/template/mcs_port_template.c`](https://github.com/amir1387aht/MicroCS/blob/feat/file-streams-template-filter/ports/template/mcs_port_template.c).
+1. Copy [`ports/template/mcs_port_template.c`](https://github.com/amir1387aht/MicroCS/blob/main/ports/template/mcs_port_template.c).
 2. Fill the console (`read`/`write`), `ticks`, `delay` and the `mcs_hal_t` members your chip
    has (GPIO first — everything else is optional; see [HAL.md](Hardware-API#writing-a-board-table)).
 3. Post interrupts with `mcs_hal_post(MCS_HAL_EV_GPIO, pin, level)` and timer ticks with
@@ -210,13 +210,23 @@ Native controllers can provide `can_configure` and `can_close` in addition to
 `can_send` / `can_recv`; older `can_open` remains supported for simple settings.
 The library polls receive subscriptions and slices waits into nonblocking SDK
 calls. SPI/GPIO ports can instead use the portable MCP2515 driver without a native
-CAN peripheral. See [CAN port contract and setup](CAN-Bus#firmware-integration-and-validation).
+CAN peripheral. See [CAN port contract and setup](https://github.com/amir1387aht/MicroCS/blob/main/docs/CAN.md#firmware-integration-and-validation).
 
 ## Rotary encoders (HAL API v6)
 
-[Native encoder backends](Rotary-Encoders#build-and-custom-hal-backends) provide
+[Native encoder backends](https://github.com/amir1387aht/MicroCS/blob/main/docs/ENCODER.md#build-and-custom-hal-backends) provide
 `encoder_open/read/close`: the API tries hardware first and falls back only on
 `ENOTSUP`, never on busy/allocation/configuration errors. PCNT, TIM encoder and
 PIO backends do not decode GPIO edges on the CPU. For fallback, GPIO producers
 call `mcs_hal_gpio_edge(ctx, pin)` before enqueueing and set `gpio_capture` only
 with both-edge interrupts and ISR-safe reads.
+
+### Automatic region provider
+
+The runtime supports `heap=NULL` and `heap_size=backing_cap` on malloc-backed
+ports without supplying memory addresses. For bare-metal ports without malloc,
+keep the static buffer or provide `cfg.heap_provider` with safe platform
+acquire/release callbacks. Drivers must not use VM allocations from those
+callbacks. The default provider does not know platform-native reserves; ESP32
+uses a capability/reserve-aware provider. See [memory](https://github.com/amir1387aht/MicroCS/blob/main/docs/MEMORY.md#automatic-bounded-regions-all-ports)
+for ownership, synchronization, trimming, contiguous-object limits and accounting.

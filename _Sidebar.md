@@ -21,8 +21,6 @@
 * [Hardware API](Hardware-API)
 * [Power Management](Power-Management)
 * [Bluetooth LE](Bluetooth-LE)
-* [CAN Bus](CAN-Bus)
-* [Rotary Encoders](Rotary-Encoders)
 * [Peripheral Configuration](Peripheral-Configuration)
 * [DMA](DMA)
 * [Device Drivers](Device-Drivers)
@@ -47,30 +45,21 @@
 * [JSON](JSON)
 * [Standalone Firmware](Standalone-Firmware)
 * [MicroCS Studio](MicroCS-Studio)
-* [Studio Template Authoring](Studio-Template-Authoring)
 * [Examples](Examples)
 
 **Embedding and tuning**
 * [Embedding](Embedding)
 * [Configuration](Configuration)
 * [Small MCUs](Small-MCUs)
-* [Memory Budgets](Memory-Budgets)
-* [Low RAM Firmware Example](Low-RAM-Firmware-Example)
 * [Performance](Performance)
-* [Runtime Benchmark Comparison](Runtime-Benchmark-Comparison)
 
 **Internals**
 * [Architecture](Architecture)
 * [Bytecode](Bytecode)
 * [Security](Security)
 * [Testing](Testing)
-* [Repeat Upload OLED Regression](Repeat-Upload-OLED-Regression)
 
 **Project**
 * [Changelog](Changelog)
 * [Contributing](Contributing)
-* [Code of Conduct](Code-of-Conduct)
-* [Security Policy](Security-Policy)
-* [Pull Request Template](Pull-Request-Template)
-* [Wiki Publishing](Wiki-Publishing)
 

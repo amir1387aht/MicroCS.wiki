@@ -19,7 +19,7 @@ the editor works there, but it can't connect to a board.
 | `index.html` | page layout |
 | `studio.css` | look: Visual Studio 2022 Dark / Light, C# colours (`--t-*` variables) |
 | `studio.js` | the app: serial link and shell protocol, editor, file manager, console |
-| `templates/` | the templates and examples: one folder per category, plain `.cs` files + a `templates.txt` describing them ([how to add one](Studio-Template-Authoring)) |
+| `templates/` | the templates and examples: one folder per category, plain `.cs` files + a `templates.txt` describing them ([how to add one](https://github.com/amir1387aht/MicroCS/blob/main/tools/studio/templates/README.md)) |
 | `templates.js` | **generated** from `templates/` by `python3 gen_templates.py` (the page loads it; CI checks it is current) |
 | `snippets.js` | completion snippets (`label`, `detail`, `text` with `$0` for the caret) |
 | `api.js` | class and member names known to the runtime (completion fallback) |
@@ -213,24 +213,19 @@ usage/capacity/peak/free/largest block, and optional ESP32 device heap telemetry
 Values there are exact bytes. Device heap already includes the reserved VM pool:
 the numbers are not additive. Older firmware explicitly shows missing capacity;
 Studio never guesses it from a VM peak. Failed workflows also refresh the
-snapshot. See [memory budgets](Memory-Budgets) for scope, exclusions and the
+snapshot. See [memory budgets](https://github.com/amir1387aht/MicroCS/blob/main/docs/MEMORY.md) for scope, exclusions and the
 40 KiB source-Project regression/configuration.
 
 ## Older firmware and template compatibility
 
-The gallery defaults to **Supported only**, remembered locally. On a connected board,
-only examples whose exact requirements and minimum firmware are confirmed are shown;
-unsupported examples and unknown legacy requirements are hidden. Turn the toggle off
-to browse every category and copy/open examples for adaptation. Offline, all examples
-remain visible and are marked **Not checked**. Adding a template does not run it.
-
-Each preview shows **Requirements supported**, **Support unknown**, **Not supported**,
-or **Not checked**, and lists exact missing/unreported requirements and any declared
-minimum firmware. A missing legacy report is unknown, not proof that hardware exists.
-The old compiler feature bit can establish source compilation support; HAL/network bits
-do not establish individual peripherals. Checks cannot prove that external sensors are
-attached or that every custom API matches. Optional `min firmware: major.minor.patch`
-metadata belongs before a template's description. See the [template authoring guide](Studio-Template-Authoring).
+All templates and categories stay visible, online and offline. Each template shows
+**Requirements supported**, **Support unknown**, **Not supported**, or **Not checked**.
+The preview lists exact missing/unreported requirements and any declared minimum firmware.
+A missing legacy report is unknown, not proof that hardware exists. The old compiler feature
+bit can establish source compilation support; HAL/network bits do not establish individual
+peripherals. Templates can always be opened/copied for adaptation; that does not execute them.
+Support checks cannot prove that external sensors are attached or that every custom API matches.
+Optional `min firmware: major.minor.patch` metadata belongs before a template's description.
 
 ## Device Explorer tree
 
