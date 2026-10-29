@@ -1,1 +1,1 @@
-Generated from the MicroCS repository ([source branch](https://github.com/amir1387aht/MicroCS/tree/main) · [revision 078f8f3](https://github.com/amir1387aht/MicroCS/commit/078f8f3dfe536379fd03be05940b7e65646ed07c)). Edit the source files, not the wiki.
+Generated from the MicroCS repository ([source branch](https://github.com/amir1387aht/MicroCS/tree/main) · [revision 83abbf6](https://github.com/amir1387aht/MicroCS/commit/83abbf69cfa2c528d31d92d6b9373c0c86181faa)). Edit the source files, not the wiki.
