@@ -68,6 +68,7 @@ C# for microcontrollers: a compact C# compiler and VM that runs on ESP32, Raspbe
 * [Low RAM Firmware Example](Low-RAM-Firmware-Example)
 * [Performance](Performance)
 * [Runtime Benchmark Comparison](Runtime-Benchmark-Comparison)
+* [Lua Host Benchmark](Lua-Host-Benchmark)
 
 ## Internals
 

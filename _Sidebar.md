@@ -58,6 +58,7 @@
 * [Low RAM Firmware Example](Low-RAM-Firmware-Example)
 * [Performance](Performance)
 * [Runtime Benchmark Comparison](Runtime-Benchmark-Comparison)
+* [Lua Host Benchmark](Lua-Host-Benchmark)
 
 **Internals**
 * [Architecture](Architecture)
