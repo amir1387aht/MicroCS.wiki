@@ -28,6 +28,7 @@
 * [Device Drivers](Device-Drivers)
 * [Wi Fi and Networking](Wi-Fi-and-Networking)
 * [U8g2 Displays](U8g2-Displays)
+* [LVGL Graphics](LVGL-Graphics)
 * [Filesystem](Filesystem)
 * [Threads](Threads)
 * [Scheduler](Scheduler)
@@ -49,6 +50,7 @@
 * [MicroCS Studio](MicroCS-Studio)
 * [Studio Template Authoring](Studio-Template-Authoring)
 * [Examples](Examples)
+* [LVGL Examples](LVGL-Examples)
 
 **Embedding and tuning**
 * [Embedding](Embedding)
