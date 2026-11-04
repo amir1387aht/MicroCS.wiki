@@ -57,6 +57,7 @@ C# for microcontrollers: a compact C# compiler and VM that runs on ESP32, Raspbe
 * [JSON](JSON)
 * [Standalone Firmware](Standalone-Firmware)
 * [MicroCS Studio](MicroCS-Studio)
+* [Web Flasher](Web-Flasher)
 * [Studio Template Authoring](Studio-Template-Authoring)
 * [Examples](Examples)
 * [LVGL Examples](LVGL-Examples)

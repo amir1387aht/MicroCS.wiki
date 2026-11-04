@@ -48,6 +48,7 @@
 * [JSON](JSON)
 * [Standalone Firmware](Standalone-Firmware)
 * [MicroCS Studio](MicroCS-Studio)
+* [Web Flasher](Web-Flasher)
 * [Studio Template Authoring](Studio-Template-Authoring)
 * [Examples](Examples)
 * [LVGL Examples](LVGL-Examples)
