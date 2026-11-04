@@ -48,6 +48,7 @@ C# for microcontrollers: a compact C# compiler and VM that runs on ESP32, Raspbe
 * [Port STM32](Port-STM32)
 * [Port STM32 Firmware](Port-STM32-Firmware)
 * [Port Zephyr](Port-Zephyr)
+* [Port NuttX](Port-NuttX)
 * [Port Arduino](Port-Arduino)
 
 ## C# and the runtime

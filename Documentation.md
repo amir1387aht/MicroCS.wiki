@@ -19,7 +19,7 @@ MicroCS (a library inside your firmware, or the whole firmware as a C# REPL).
 | 🎨 | [LVGL graphics](LVGL-Graphics) | optional C# access to LVGL 8.x / 9.x with the C names: turning it on in each build, what the firmware ports, type rules, events / timers / animations, images and fonts from files, the `--lvgl` host display, Studio completion and templates |
 | 🧩 | [Device drivers](Device-Drivers) | the driver registry, the built-in `ws2812` (`LedStrip`) and `servo` (`Servo`) drivers and their backends, writing your own, turning drivers off |
 | ⚙️ | [Configuration](Configuration) | the project config header `mcs_user_config.h`, `-D` options, profiles, precedence, per build system |
-| 🧭 | [Porting & build systems](Porting-and-Build-Systems) | Make, CMake, ESP-IDF, Zephyr, PlatformIO, Arduino, CubeIDE/Keil/IAR; the vendor ports; new chips |
+| 🧭 | [Porting & build systems](Porting-and-Build-Systems) | Make, CMake, ESP-IDF, Zephyr, NuttX, PlatformIO, Arduino, CubeIDE/Keil/IAR; the vendor ports; new chips |
 | 📟 | [Standalone firmware](Standalone-Firmware) | `mcs_runtime`, the REPL, boot sequence, upload protocol, `mcs_remote.py` |
 | 🔧 | [Embedding](Embedding) | the C API: VMs, running code, C bindings, calling scripts, limits, GC rules |
 | 🧩 | [Language](Language) | the supported C# subset, feature by feature, and every known difference from .NET |
@@ -27,7 +27,7 @@ MicroCS (a library inside your firmware, or the whole firmware as a C# REPL).
 | 📚 | [Standard library](Standard-Library) | generated reference of every class and member a script can call |
 | 💾 | [Filesystem](Filesystem) | VFS mounts, RAM / POSIX / TinyFS / LittleFS / YAFFS2 backends, flash ports, `File` / `Directory` / `Path`, bounded-memory `FileStream` byte reads/writes and seeking |
 | ⏱️ | [Scheduler](Scheduler) | startup / once / periodic jobs, `jobs.cfg` |
-| 🧵 | [Threads](Threads) | optional real OS threads: FreeRTOS / Zephyr / POSIX, second core, `Channel` |
+| 🧵 | [Threads](Threads) | optional real OS threads: FreeRTOS / Zephyr / NuttX / POSIX, second core, `Channel` |
 | 🪫 | [Small MCUs](Small-MCUs) | running in 24–64 KB of RAM: profiles, execute-in-place images, GC tuning, measured results |
 | 🧮 | [Memory budgets](Memory-Budgets) | VM vs device heap counters, reserves, application replacement and reproducible low-RAM tests |
 | 📊 | [Performance](Performance) | benchmarks, Cortex-M footprint, memory findings — with commands to reproduce |

@@ -40,6 +40,7 @@
 * [Port STM32](Port-STM32)
 * [Port STM32 Firmware](Port-STM32-Firmware)
 * [Port Zephyr](Port-Zephyr)
+* [Port NuttX](Port-NuttX)
 * [Port Arduino](Port-Arduino)
 
 **C# and the runtime**
